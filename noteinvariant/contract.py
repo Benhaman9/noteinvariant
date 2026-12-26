@@ -53,8 +53,10 @@ def _paths(value: Any, label: str) -> list[str]:
     if not isinstance(value, list) or len(value) > HARD_FILES:
         raise VaultError(f"{label} must be a bounded list")
     entries = [relative(p) for p in value]
+    if len(set(entries)) != len(entries):
+        raise VaultError(f"{label} includes duplicate paths")
     if len(set(p.casefold() for p in entries)) != len(entries):
-        raise VaultError(f"{label} includes duplicate/case-colliding paths")
+        raise VaultError(f"{label} includes case-colliding paths; portable contracts require distinct case-folded paths")
     return sorted(entries)
 
 def parse(raw: Any) -> Contract:
@@ -125,9 +127,12 @@ def parse(raw: Any) -> Contract:
         raise VaultError("steps and assertions exceed combined limit")
     exp = keys(d["expectedChanges"], {"added","modified","deleted"}, set(), "expectedChanges")
     expected = {kind: _paths(exp.get(kind, []), kind) for kind in ("added", "modified", "deleted")}
-    allpaths = [p.casefold() for group in expected.values() for p in group]
-    if len(set(allpaths)) != len(allpaths):
+    exact_paths = [p for group in expected.values() for p in group]
+    if len(set(exact_paths)) != len(exact_paths):
         raise VaultError("one path cannot be expected in multiple change categories")
+    allpaths = [p.casefold() for p in exact_paths]
+    if len(set(allpaths)) != len(allpaths):
+        raise VaultError("expectedChanges contains case-colliding paths across categories; case-only renames are unsupported in portable contracts")
     allowed_runtime = tuple(_paths(d.get("allowedRuntimeChanges", []), "allowedRuntimeChanges"))
     if set(allowed_runtime) - {".obsidian/workspace.json", ".obsidian/workspace-mobile.json"}:
         raise VaultError("allowedRuntimeChanges accepts exact Obsidian workspace metadata paths only")

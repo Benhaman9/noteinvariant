@@ -43,6 +43,26 @@ class ContractTest(unittest.TestCase):
                       ["folder","Folder/a.md"]):
             with self.subTest(paths=paths),self.assertRaises(VaultError):
                 parse(cfg(fixtures=[{"path":p,"content":"x"} for p in paths]))
+    def test_expected_change_collision_diagnostics(self):
+        # Test every disjoint pair of categories in both orders and Unicode casefold.
+        kinds = ("added", "modified", "deleted")
+        for first in kinds:
+            for second in kinds:
+                if first == second:
+                    continue
+                with self.subTest(first=first, second=second):
+                    with self.assertRaisesRegex(VaultError, "one path cannot"):
+                        parse(cfg(expectedChanges={first:["old.md"],second:["old.md"]}))
+                    for a,b in (("old.md","Old.md"),("straße.md","STRASSE.md")):
+                        with self.assertRaisesRegex(VaultError,"case-colliding paths across categories"):
+                            parse(cfg(expectedChanges={first:[a],second:[b]}))
+                    self.assertEqual(parse(cfg(expectedChanges={first:["old.md"],second:["new.md"]})).expected[first],["old.md"])
+        for kind in kinds:
+            with self.subTest(kind=kind):
+                with self.assertRaisesRegex(VaultError,"includes duplicate paths"):
+                    parse(cfg(expectedChanges={kind:["old.md","old.md"]}))
+                with self.assertRaisesRegex(VaultError,"includes case-colliding paths"):
+                    parse(cfg(expectedChanges={kind:["old.md","Old.md"]}))
     def test_generated_reproducibility(self):
         a=parse(cfg(generatedNotes=20,seed=123))
         b=parse(cfg(generatedNotes=20,seed=123))
@@ -238,6 +258,43 @@ class CLITest(unittest.TestCase):
         b=self.path/"changed.json"; self.call("snapshot",w,"--output",b)
         self.assertFalse(json.loads(self.call("compare",a,b,"--json",code=1))["passed"])
         self.assertFalse(json.loads(self.call("verify",self.config,w,"--json",code=1))["passed"])
+    def test_case_only_rename_contract_rejected_but_compare_reports_paths(self):
+        self.config.write_text(json.dumps(cfg(
+            fixtures=[{"path":"old.md","content":"x"}],
+            steps=[{"op":"rename","path":"old.md","to":"Old.md"}],
+            expectedChanges={"added":["Old.md"],"deleted":["old.md"]}
+        )),encoding="utf-8")
+        w=self.path/"work"
+        for args in (("run",self.config),("prepare",self.config,w)):
+            result=json.loads(self.call(*args,"--json",code=2))
+            self.assertEqual(result["mode"],"error")
+            self.assertIn("case-only renames are unsupported",result["error"])
+        self.assertFalse(w.exists())
+        a=self.path/"before.json"; b=self.path/"after.json"
+        for path,name in ((a,"old.md"),(b,"Old.md")):
+            path.write_text(json.dumps({"schemaVersion":1,"algorithm":"sha256",
+                          "files":[{"path":name,"size":1,"sha256":"a"*64}]}),encoding="utf-8")
+        result=json.loads(self.call("compare",a,b,"--json",code=1))
+        self.assertEqual(result["changes"],{"added":["Old.md"],"deleted":["old.md"],"modified":[]})
+
+    def test_cli_usage_errors_vs_structured_input_errors(self):
+        # argparse cannot emit a report before it has accepted the command grammar.
+        # Preserve standard stderr/stdout separation, including help/version behavior.
+        for args in (("run","--json"),("run",str(self.config),"--json","--unknown"),
+                     ("unknown","--json"),("snapshot","--output")):
+            p=subprocess.run([sys.executable,"-m","noteinvariant",*args],capture_output=True,text=True,encoding="utf-8",timeout=20)
+            self.assertEqual(p.returncode,2)
+            self.assertEqual(p.stdout,"")
+            self.assertIn("usage:",p.stderr)
+        for args in (("run",str(self.path/"absent.json"),"--json"),
+                     ("snapshot",str(self.path/"missing"))):
+            p=subprocess.run([sys.executable,"-m","noteinvariant",*args],capture_output=True,text=True,encoding="utf-8",timeout=20)
+            self.assertEqual(p.returncode,2)
+            self.assertEqual(p.stderr,"")
+            report=json.loads(p.stdout)
+            self.assertEqual(report["mode"],"error")
+            self.assertFalse(report["passed"])
+        self.assertIn("usage:",self.call("run","--help"))
     def test_inspect(self):
         manifest={"id":"demo","name":"Demo","description":"demo","author":"x","version":"1.2.3","minAppVersion":"1.4.0","isDesktopOnly":False}
         (self.path/"manifest.json").write_text(json.dumps(manifest))

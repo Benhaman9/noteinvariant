@@ -34,6 +34,10 @@ Save as `migration.json`:
 
 Run `noteinvariant run migration.json` (or add `--json` for automation). The rename should count as delete plus add because the contract records paths, not inferred intentions. If the file contents return to their original state, the net change is not reported: snapshots are not a complete history of intermediate operations.
 
+### Portable paths and case-only renames
+
+Every expected path must be distinct across and within the added, modified and deleted lists when compared using Unicode case-folding. For example, a contract cannot expect adding `Old.md` and deleting `old.md`: filesystems differ in case sensitivity, so a case-only rename is not a supported portable scenario. Use a genuinely different filename for a portable rename. Independent valid manifests may contain different casing; `compare` reports the observed spelling exactly as an addition and deletion, without claiming a portable rename.
+
 ## Fields
 
 | Field | Meaning |
@@ -74,7 +78,7 @@ Defaults: 2,000 files, 32 MiB total content, 3,000 ms per step, and 60,000 ms el
 noteinvariant compare before.json after.json --json
 ```
 
-A comparison describes observed additions, modifications and deletions. Empty directories and modification times do not participate. CLI status codes: 0 passing/comparison unchanged, 1 failed expectations or nonempty comparison change set, 2 invalid/unsafe input or usage. A snapshot is an inventory at a point in time, not a copy of source files, a proof of who wrote them, or a backup. See [security](../SECURITY.md).
+A comparison describes observed additions, modifications and deletions. Empty directories and modification times do not participate. CLI status codes: 0 passing/comparison unchanged, 1 failed expectations or nonempty comparison change set, 2 invalid/unsafe input or usage. With a syntactically valid command and `--json`, operation reports and invalid-input errors are structured JSON on stdout; `snapshot` also uses JSON by default. A malformed command line (such as `run --json` without a config argument) is rejected by the argument parser before a report can be produced: exit 2, usage/error text on stderr, empty stdout. `--help` and `--version` are human-readable. In automation, check the exit code and parse stdout only if a report is present. A snapshot is an inventory at a point in time, not a copy of source files, a proof of who wrote them, or a backup. See [security](../SECURITY.md).
 
 
 Editor schema / Esquema para editores: [contract.schema.json](contract.schema.json). La validación del CLI incluye restricciones adicionales de rutas, colisiones y límites. CLI validation includes additional path, collision and resource checks.
