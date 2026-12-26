@@ -40,4 +40,4 @@ Static inspection can flag a dependency on a minimum app version. Only an execut
 - [obsidian-test](https://github.com/b-camphart/obsidian-test).
 - [obsidian-e2e](https://github.com/chhoumann/obsidian-e2e).
 
-These tools have different workspace lifecycle and runtime isolation mechanisms. An adapter verified end-to-end against one or more of them is a future milestone; do not assume drop-in compatibility.
+These tools have different workspace lifecycle and runtime isolation mechanisms. The [bundled Obsidian Integration Testing fixture](../examples/real-obsidian/README.md) now has a narrow end-to-end proof: [The December 26, 2026 CI run](https://github.com/Benhaman9/noteinvariant/actions/runs/51977344285) passed both real-application fixture tests in Obsidian 1.8.10 and 1.16.2 on Linux x64 (Ubuntu 24.04), with the Chromium sandbox enabled. Do not assume drop-in compatibility with other frameworks or arbitrary plugins.

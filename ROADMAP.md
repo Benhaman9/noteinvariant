@@ -6,7 +6,7 @@ Milestones describe goals, not delivery promises. Nothing is called supported un
 | --- | --- | --- |
 | 0.1 | Synthetic workspace + declarative regression contracts + snapshots/diffs + static manifest inspection | Reproducible passing and intentionally failing runs; path and link boundary regression tests; readable JSON; install from source; documentation |
 | 0.2 | Versioned contract schema, improved templates, real pilot feedback | At least one independently reproducible workflow; migration support; explicit breaking changes and baseline provenance |
-| 0.3 | Integration adapter for an existing desktop test runner | Isolated disposable environment, specific actual Obsidian versions proven, negative test for unexpected write; clear skipped/unsupported cases |
+| 0.3 | Generalize the experimental integration adapter for an existing desktop test runner | The bundled synthetic fixture passed in two Linux application versions; extend to independently reproducible real-plugin positive and negative scenarios, documented isolation, and clear skipped/unsupported cases |
 | 0.4 | Performance budgets and larger fixtures | Repeated measurements per environment, warm-up documented, CPU/RSS separately measured only by suitable process monitor |
 | 0.5 | Cross-platform/version matrix, more plugin workflows | Tested versions explicitly recorded; no unsupported mobile or desktop claims; failures independently reproducible |
 | 1.0 | Stable CLI/API and maintenance commitment | Community feedback acted upon, upgrade/migration guidance, defined compatibility policy, independent security review where possible |

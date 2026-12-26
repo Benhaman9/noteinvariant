@@ -53,7 +53,7 @@ noteinvariant inspect path/to/plugin --app-version 1.8.10 --json
 
 ### Already using a test runner?
 
-NoteInvariant complements tools such as [WDIO Obsidian Service](https://github.com/jesse-r-s-hines/wdio-obsidian-service) rather than replacing UI or API tests. Prepare a disposable test vault with `prepare`, use your own isolated runner, then validate its file state with `verify`. See the [external runner guide](docs/external-runners.md). A [manual real-app fixture](examples/real-obsidian/README.md) is provided; its actual Obsidian execution gate remains unverified. The [three owner-authorized repository pilots](pilots/README.md) record static and reviewed-source evidence separately from modeled contracts.
+NoteInvariant complements tools such as [WDIO Obsidian Service](https://github.com/jesse-r-s-hines/wdio-obsidian-service) rather than replacing UI or API tests. Prepare a disposable test vault with `prepare`, use your own isolated runner, then validate its file state with `verify`. See the [external runner guide](docs/external-runners.md). A [manual real-app fixture](examples/real-obsidian/README.md) is provided. [The December 26, 2026 CI run](https://github.com/Benhaman9/noteinvariant/actions/runs/51977344285) passed both real-application fixture tests in Obsidian 1.8.10 and 1.16.2 on Linux x64 (Ubuntu 24.04), with the Chromium sandbox enabled. This verifies the bundled synthetic plugin fixture, not the runtime compatibility of the three pilot plugins or any other operating system. The [three owner-authorized repository pilots](pilots/README.md) record static and reviewed-source evidence separately from modeled contracts.
 
 ## What a result means
 
@@ -62,7 +62,7 @@ NoteInvariant complements tools such as [WDIO Obsidian Service](https://github.c
 | Declarative scenario | Exact changes and model assertions on a synthetic filesystem | Obsidian API behavior or plugin runtime correctness |
 | Static inspection | Manifest metadata, version mappings and main.js presence | Compatibility, lack of vulnerabilities or correct cryptography |
 | External verification | File state observed after separately executed work | What ran, app version, outside-vault side effects or sandbox isolation |
-| Actual Obsidian execution | Requires separate application runner and evidence | Not included in this initial core |
+| Actual Obsidian execution | Bundled synthetic plugin contract passed with 1.8.10 and 1.16.2 on Linux x64 using a separate runner | Other plugins, platforms or scenarios not executed |
 
 Use the same fixture, seed, version and environment when comparing performance. Reports include elapsed time, Python CPU time and peak traced Python allocations, not Obsidian timings, native-process RSS or plugin resource use. Static inspection compares the supplied app version to the manifest’s declared minimum: meeting it is not runtime confirmation; a below-minimum classification must be interpreted explicitly rather than treated as a general metadata validation error.
 
