@@ -1,6 +1,6 @@
 # Pilot projects: evidence, not promises
 
-These pilots use public, owner-authorized repositories pinned to exact commits. No repository has been changed. No real vault, personal data, certificate, package installation or upstream build is required. Project archive contents are intentionally not redistributed. The examples are independent, synthetic fixtures under the NoteInvariant license.
+These pilots use public, owner-authorized repositories pinned to exact commits. No repository has been changed. No real user vault, personal data, certificate or upstream build is required. The optional real desktop runner installs its own pinned dependencies. Project archive contents are intentionally not redistributed. The examples are independent, synthetic fixtures under the NoteInvariant license.
 
 | Project | Pinned version and revision | Evidence |
 | --- | --- | --- |
@@ -11,6 +11,10 @@ These pilots use public, owner-authorized repositories pinned to exact commits. 
 The PDF export example deliberately uses a text sentinel with a PDF-like filename, **not a valid PDF or signature**. The security patch example uses an invented plugin and invented settings, not third-party code. These tests validate the proposed invariants and NoteInvariant's detection, not that the real plugins already perform these actions correctly. The injected failures demonstrate the detector; they are not discovered bugs in the pilot projects.
 
 The Unique source-only pilot runs exactly the reviewed `removeLinkFromContent` and `handleFileDeletion` fragments. The harness supplies simulated APIs and metadata, checks all four synthetic file states, and rejects a mismatched source/fragment digest before execution. It executes none of the repository's imports, build scripts, packaged plugin code or lifecycle scripts. Node's VM is not represented as a sandbox for untrusted code. This is narrowly scoped, reviewed-source integration, not Obsidian application execution.
+
+## Actual Unique Suite desktop evidence
+
+On December 26, 2026, [the real-app CI run](https://github.com/Benhaman9/noteinvariant/actions/runs/52006021937) executed the checked-in Unique Suite 0.2.13 plugin at the pinned revision in Obsidian 1.16.2 on Ubuntu 24.04 x64. Startup diary metadata was validated without changing the body; the actual deletion event removed the fully qualified target references while preserving the same-basename note, ambiguous link and unrelated canary. The positive contract passed (exit 0); a deliberately modified canary caused the sole unexpected modification and exact assertion failure (exit 1), with no missing expected changes. [Reproduce the pilot](../examples/real-obsidian/UNIQUE-PILOT.md) and inspect the [unchanged JSON report](../evidence/unique-real-obsidian/real-pass-1.16.2.json). The first failed startup remains preserved. The PDF/signature and security-patch pilots below remain static or modeled evidence, not real application execution.
 
 ## Reproduce with NoteInvariant
 
@@ -42,9 +46,9 @@ The reviewed fragment test needs Node.js 22+ with the permission model enabled. 
 ## Next integration gates
 
 - PDF: use the repository's own authorized test harness, synthetic unsigned/signed PDFs and temporary certificate store, and compare vault hashes on success/failure, with independent signature verification. No certificate or secret belongs in a report.
-- Unique: exercise the real plugin inside disposable Obsidian application profiles, including rename, migration, external-calendar sync with fake data, and isolated device-state persistence.
+- Unique: extend beyond the now-proven deletion fixture to rename, migration, external-calendar sync with fake data, and isolated device-state persistence in disposable profiles.
 - Security patches: run each upstream bundle only in a separately authorized environment with OS isolation, fixed time/memory budgets and no secrets, then verify expected vault and settings changes.
-- A static manifest's `minAppVersion` is declaration only. Nothing in these pilots establishes runtime compatibility or certifies security.
+- A static manifest's `minAppVersion` is declaration only. The real Unique result establishes only the single tested scenario/runtime; none of these pilots certifies security or general compatibility.
 
 See `evidence/` for actual completed checks. Do not treat the planned gates as completed.
 

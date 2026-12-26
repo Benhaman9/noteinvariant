@@ -51,7 +51,7 @@ noteinvariant inspect ruta/al/plugin --app-version 1.8.10 --json
 | Declarativo | Cambios exactos y aserciones del modelo sobre un sistema de archivos sintético | Comportamiento real de la API o del plugin |
 | Inspección estática | Metadatos de manifiesto, correspondencia de versiones y presencia de main.js | Compatibilidad real, ausencia de vulnerabilidades o criptografía correcta |
 | Verificación externa | Estado de los archivos tras trabajo ejecutado externamente | Qué se ejecutó, versión de la app, efectos fuera de la bóveda o aislamiento |
-| Ejecución real de Obsidian | Contrato del plugin sintético incluido superado en 1.8.10 y 1.16.2 sobre Linux x64 con un ejecutor separado | Otros plugins, plataformas o escenarios no ejecutados |
+| Ejecución real de Obsidian | Plugin sintético superado en 1.8.10 y 1.16.2; contrato de borrado de Unique 0.2.13 superado en 1.16.2 (Linux x64, ejecutor separado) | Otros plugins, plataformas o escenarios no ejecutados |
 
 Usa las mismas entradas, semilla, versión y entorno al comparar rendimiento. Los informes miden tiempo transcurrido, CPU de Python y pico de asignaciones de memoria Python; no miden tiempo, CPU o RSS nativos de Obsidian. La inspección compara una versión indicada con el mínimo declarado; cumplirlo no confirma compatibilidad, y no cumplirlo se clasifica explícitamente sin constituir por sí solo un error de validación de metadatos.
 
@@ -63,4 +63,4 @@ Consulta también la [investigación del ecosistema](docs/research.md) y el [pla
 
 Licencia MIT. Proyecto independiente, no afiliado ni respaldado por Obsidian. No constituye certificación oficial de compatibilidad.
 
-Consulta los [tres pilotos autorizados](pilots/README.es.md) y el [ejemplo optativo de aplicación](examples/real-obsidian/README.md). [La ejecución CI del 26 de diciembre de 2026](https://github.com/Benhaman9/noteinvariant/actions/runs/51977344285) superó ambas pruebas, con Obsidian 1.8.10 y 1.16.2 en Linux x64 (Ubuntu 24.04), utilizando un plugin sintético propio y el sandbox de Chromium habilitado. Esto no acredita la compatibilidad en ejecución de los tres plugins piloto ni de otros sistemas operativos.
+Consulta los [tres pilotos autorizados](pilots/README.es.md) y el [ejemplo optativo de aplicación](examples/real-obsidian/README.md). [La ejecución CI del 26 de diciembre de 2026](https://github.com/Benhaman9/noteinvariant/actions/runs/51977344285) superó ambas pruebas, con Obsidian 1.8.10 y 1.16.2 en Linux x64 (Ubuntu 24.04), utilizando un plugin sintético propio y el sandbox de Chromium habilitado. Por separado, el [piloto real de Unique Suite](https://github.com/Benhaman9/noteinvariant/actions/runs/52006021937) superó un escenario de borrado e integridad del diario con el plugin de producción 0.2.13 fijado en Obsidian 1.16.2 sobre Linux x64, incluyendo la detección de una mutación intencional del canario. Este resultado acotado no acredita otros plugins piloto, escenarios ni sistemas operativos.

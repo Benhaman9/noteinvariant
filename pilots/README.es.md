@@ -10,7 +10,9 @@ Consulta [las instrucciones de reproducción](README.md), con URLs exactas, coma
 
 El arnés Unique solo ejecuta los dos fragmentos revisados y fijados por SHA-256. No ejecuta imports, scripts de compilación, plugins compilados ni scripts de instalación. Node VM no es una barrera de seguridad para código desconocido.
 
-Las pruebas sobre la aplicación Obsidian real, incluyendo la firma digital, las versiones de Obsidian admitidas y la ejecución aislada de parches, son etapas posteriores. El valor actual es la capa de invariantes y la verificación reproducible de archivos.
+## Evidencia de Unique Suite en Obsidian real
+
+El [piloto real en CI del 26 de diciembre de 2026](https://github.com/Benhaman9/noteinvariant/actions/runs/52006021937) ejecutó Unique Suite 0.2.13 fijado en Obsidian 1.16.2 sobre Ubuntu 24.04 x64. Verificó los metadatos del diario sin alterar su cuerpo, realizó el evento real de borrado y conservó la nota homónima, el enlace ambiguo y el canario. El contrato positivo terminó con código 0; una mutación deliberada del canario fue la única modificación inesperada y la única aserción fallida (código 1), sin cambios esperados faltantes. Consulta el [informe JSON original](../evidence/unique-real-obsidian/real-pass-1.16.2.json) y la [receta reproducible](../examples/real-obsidian/UNIQUE-PILOT.md). Se conserva el primer fallo de arranque. La firma digital, otros escenarios/versiones/plataformas y la ejecución real de los parches siguen pendientes. No es una certificación general.
 
 ## Resultados ejecutados
 

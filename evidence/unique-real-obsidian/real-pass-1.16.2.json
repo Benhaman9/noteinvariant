@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "evidenceMode": "real-obsidian-unique-pilot",
+  "uniqueRevision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+  "uniqueVersion": "0.2.13",
+  "artifactHashes": {
+    "manifest.json": "07a7300e58ecb3305319224ca696b84ef0c38326d0574bf052ddf1942056a881",
+    "main.js": "d0602298ef654236900e79544e50aa0d5a209798adf92dfa4ec9c4091ad215cf",
+    "styles.css": "f649d3723518c3c7b9e8db0157a2ff090919b2bbc758393c41fd49aa1b7ffbe0"
+  },
+  "requestedAppVersion": "1.16.2",
+  "actual": {
+    "appVersion": "1.16.2",
+    "pluginVersion": "0.2.13",
+    "loaded": true,
+    "layoutReady": true,
+    "indexed": true,
+    "diaryRecognized": true,
+    "diaryLinks": 4,
+    "feeds": 0,
+    "autoSync": false,
+    "googleImport": false,
+    "hasGoogleToken": false,
+    "hasGoogleSecret": false
+  },
+  "passed": true,
+  "bootAndIndexMs": 2039,
+  "startupChanges": {
+    "changes": {
+      "added": [
+        ".obsidian/app.json",
+        ".obsidian/appearance.json",
+        ".obsidian/core-plugins.json",
+        ".obsidian/workspace.json",
+        "00 Inicio/Guia de inicio.md",
+        "Sistema/Agenda/Historial.md",
+        "Sistema/Agenda/README.md"
+      ],
+      "deleted": [],
+      "modified": [
+        ".obsidian/community-plugins.json",
+        ".obsidian/plugins/unique-suite/data.json",
+        "Diario/2026-10/2026-10-16.md"
+      ]
+    },
+    "mode": "manifest-comparison",
+    "passed": false,
+    "schemaVersion": 1
+  },
+  "startupDiaryObservation": {
+    "matchesExpected": false,
+    "present": true,
+    "bytes": 240,
+    "sha256": "2684dca24729b40762747e9a8f844436c1efc91168a8f66cb01f6ff854e0137f",
+    "links": {
+      "deletedAliased": true,
+      "deletedDirect": true,
+      "sameBasenameQualified": true,
+      "ambiguous": true
+    }
+  },
+  "startupNormalization": {
+    "occurred": true,
+    "metadata": {
+      "fecha": "2026-10-16",
+      "periodo": "2026-2",
+      "tipo": "diario",
+      "estado": "archivado",
+      "tags": [
+        "universidad",
+        "periodo/2026-2",
+        "tipo/diario"
+      ]
+    },
+    "bodyByteIdentical": true,
+    "prefixSha256": "7396052c5dcc11990928e1f0d9066644b9450e5d29adfd1b6e4013896d405e57",
+    "prefixBytes": 130
+  },
+  "vaultDeleteInvoked": true,
+  "operationMs": 21,
+  "diaryObservation": {
+    "matchesExpected": true,
+    "present": true,
+    "bytes": 197,
+    "sha256": "2add7e50a4bdc1998a8cfe4ae7ac4e282bbf6bbddec5f5ec3349b7e8c007e140",
+    "links": {
+      "deletedAliased": false,
+      "deletedDirect": false,
+      "sameBasenameQualified": true,
+      "ambiguous": true
+    },
+    "text": "---\nfecha: 2026-10-16\nperiodo: 2026-2\ntipo: diario\nestado: archivado\ntags:\n  - universidad\n  - periodo/2026-2\n  - tipo/diario\n---\n# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+  },
+  "postCloseDiaryObservation": {
+    "matchesExpected": true,
+    "present": true,
+    "bytes": 197,
+    "sha256": "2add7e50a4bdc1998a8cfe4ae7ac4e282bbf6bbddec5f5ec3349b7e8c007e140",
+    "links": {
+      "deletedAliased": false,
+      "deletedDirect": false,
+      "sameBasenameQualified": true,
+      "ambiguous": true
+    },
+    "text": "---\nfecha: 2026-10-16\nperiodo: 2026-2\ntipo: diario\nestado: archivado\ntags:\n  - universidad\n  - periodo/2026-2\n  - tipo/diario\n---\n# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+  },
+  "positiveExit": 0,
+  "positive": {
+    "after": {
+      "bytes": 300672,
+      "files": 15
+    },
+    "assertions": [
+      {
+        "elapsedMs": 1.905,
+        "index": 1,
+        "op": "assert_exists",
+        "passed": true,
+        "path": "Diario/2026-10/2026-10-16.md"
+      },
+      {
+        "elapsedMs": 1.257,
+        "index": 2,
+        "op": "assert_missing",
+        "passed": true,
+        "path": "Folder/Note.md"
+      },
+      {
+        "elapsedMs": 1.336,
+        "index": 3,
+        "op": "assert_text",
+        "passed": true,
+        "path": "Other/Note.md"
+      },
+      {
+        "elapsedMs": 0.8,
+        "index": 4,
+        "op": "assert_text",
+        "passed": true,
+        "path": "Private-marker.md"
+      }
+    ],
+    "before": {
+      "bytes": 300739,
+      "files": 16
+    },
+    "changes": {
+      "actual": {
+        "added": [],
+        "deleted": [
+          "Folder/Note.md"
+        ],
+        "modified": [
+          "Diario/2026-10/2026-10-16.md"
+        ]
+      },
+      "allowedRuntimeChanges": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "expected": {
+        "added": [],
+        "deleted": [
+          "Folder/Note.md"
+        ],
+        "modified": [
+          "Diario/2026-10/2026-10-16.md"
+        ]
+      },
+      "missing": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "passed": true,
+      "unexpected": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      }
+    },
+    "limits": {
+      "maxBytes": 4194304,
+      "maxElapsedMs": 10000,
+      "maxFiles": 100,
+      "maxStepMs": 5000
+    },
+    "metrics": {
+      "cpuMs": 17.238,
+      "elapsedMs": 17.239,
+      "peakPythonBytes": 315004,
+      "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+    },
+    "mode": "external-unverified",
+    "name": "Unique Suite / real desktop deletion invariant",
+    "passed": true,
+    "schemaVersion": 1,
+    "steps": []
+  },
+  "runtimeDiaryExact": true,
+  "negativeExit": 1,
+  "negative": {
+    "after": {
+      "bytes": 300702,
+      "files": 15
+    },
+    "assertions": [
+      {
+        "elapsedMs": 1.949,
+        "index": 1,
+        "op": "assert_exists",
+        "passed": true,
+        "path": "Diario/2026-10/2026-10-16.md"
+      },
+      {
+        "elapsedMs": 1.259,
+        "index": 2,
+        "op": "assert_missing",
+        "passed": true,
+        "path": "Folder/Note.md"
+      },
+      {
+        "elapsedMs": 1.385,
+        "index": 3,
+        "op": "assert_text",
+        "passed": true,
+        "path": "Other/Note.md"
+      },
+      {
+        "elapsedMs": 0.837,
+        "error": "file content differs from expected UTF-8 text",
+        "index": 4,
+        "op": "assert_text",
+        "passed": false,
+        "path": "Private-marker.md"
+      }
+    ],
+    "before": {
+      "bytes": 300739,
+      "files": 16
+    },
+    "changes": {
+      "actual": {
+        "added": [],
+        "deleted": [
+          "Folder/Note.md"
+        ],
+        "modified": [
+          "Diario/2026-10/2026-10-16.md",
+          "Private-marker.md"
+        ]
+      },
+      "allowedRuntimeChanges": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "expected": {
+        "added": [],
+        "deleted": [
+          "Folder/Note.md"
+        ],
+        "modified": [
+          "Diario/2026-10/2026-10-16.md"
+        ]
+      },
+      "missing": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "passed": false,
+      "unexpected": {
+        "added": [],
+        "deleted": [],
+        "modified": [
+          "Private-marker.md"
+        ]
+      }
+    },
+    "limits": {
+      "maxBytes": 4194304,
+      "maxElapsedMs": 10000,
+      "maxFiles": 100,
+      "maxStepMs": 5000
+    },
+    "metrics": {
+      "cpuMs": 17.69,
+      "elapsedMs": 17.689,
+      "peakPythonBytes": 315004,
+      "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+    },
+    "mode": "external-unverified",
+    "name": "Unique Suite / real desktop deletion invariant",
+    "passed": false,
+    "schemaVersion": 1,
+    "steps": []
+  },
+  "negativeDiaryExact": true
+}
