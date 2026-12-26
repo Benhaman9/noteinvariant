@@ -30,11 +30,59 @@ jobs:
         env:
           NOTEINVARIANT_TEST_CLI: '1'
         run: npm test
+      - name: Prepare verified official installer and Chromium helper
+        env:
+          OBSIDIAN_VERSION: ${{ matrix.obsidian }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(id -u)" != 0
+          case "$OBSIDIAN_VERSION" in
+            1.8.10|1.16.2) ;;
+            *) exit 1 ;;
+          esac
+          stage="$(mktemp -d "$RUNNER_TEMP/noteinvariant-installer.XXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 180 --max-filesize 128459347 \
+            --output "$stage/installer.tar.gz" \
+            "https://github.com/obsidianmd/obsidian-releases/releases/download/v$OBSIDIAN_VERSION/obsidian-$OBSIDIAN_VERSION.tar.gz"
+          python examples/real-obsidian/prepare-linux-installer.py "$OBSIDIAN_VERSION" "$stage/installer.tar.gz" "$stage/shell"
+          dest="/opt/noteinvariant-obsidian-$OBSIDIAN_VERSION"
+          # No root extraction or root app execution. The verified helper alone receives setuid.
+          sudo -n mkdir -m 0755 -- "$dest"
+          sudo -n mv -- "$stage/shell" "$dest/shell"
+          sudo -n chown root:root -- "$dest/shell" "$dest/shell/chrome-sandbox"
+          sudo -n chmod 0755 -- "$dest/shell"
+          sudo -n chmod 4755 -- "$dest/shell/chrome-sandbox"
+          test "$(stat -c '%u:%g:%a' "$dest/shell/chrome-sandbox")" = '0:0:4755'
+          mkdir -p "$RUNNER_TEMP/noteinvariant-app-tmp/obsidian-integration-testing/shell-cache"
+          ln -s "$dest/shell" "$RUNNER_TEMP/noteinvariant-app-tmp/obsidian-integration-testing/shell-cache/$OBSIDIAN_VERSION"
+          rm -f -- "$stage/installer.tar.gz"
       - working-directory: examples/real-obsidian
         env:
+          TMPDIR: ${{ runner.temp }}/noteinvariant-app-tmp
           NOTEINVARIANT_ENABLE_REAL_OBSIDIAN: '1'
           OBSIDIAN_VERSION: ${{ matrix.obsidian }}
         run: xvfb-run -a npm run test:obsidian -- "$OBSIDIAN_VERSION" "$OBSIDIAN_VERSION" "report-$OBSIDIAN_VERSION.json"
+      - name: Remove Chromium helper privilege
+        if: always()
+        env:
+          OBSIDIAN_VERSION: ${{ matrix.obsidian }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          case "$OBSIDIAN_VERSION" in
+            1.8.10|1.16.2) ;;
+            *) exit 1 ;;
+          esac
+          helper="/opt/noteinvariant-obsidian-$OBSIDIAN_VERSION/shell/chrome-sandbox"
+          if test -f "$helper"; then
+            test ! -L "$helper"
+            sudo -n chmod u-s -- "$helper"
+            sudo -n rm -f -- "$helper"
+          fi
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
