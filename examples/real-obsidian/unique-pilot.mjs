@@ -29,11 +29,16 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 class PilotError extends Error {}
 const noNetworkSettings={suite:{language:'es'},unique:{},agenda:{externalCalendars:[],enableGoogleImport:false,autoSyncEnabled:false,googleClientId:'',googleCalendarId:'primary',pruneMissingGoogle:false,lastSyncAt:'',lastSyncError:''}};
 
-export async function buildConfig(artifactDirectory, contractPath=path.join(base,'../../pilots/examples/unique-cleanup.json')) {
-  const source=JSON.parse(await readFile(contractPath,'utf8'));
+const modelPath=path.join(base,'../../pilots/examples/unique-cleanup.json');
+async function readModelContract(contractPath=modelPath){return JSON.parse(await readFile(contractPath,'utf8'));}
+
+export async function buildConfig(artifactDirectory, contractPath=modelPath, reviewedSource) {
+  const source=reviewedSource??await readModelContract(contractPath);
   const expected=source.expectedChanges;
   if (JSON.stringify(expected)!==JSON.stringify({added:[],modified:[diary],deleted:[target]}) || !initialFixtures.every(p=>source.fixtures.some(f=>f.path===p)) || source.fixtures.length!==initialFixtures.length) throw new PilotError('Existing Unique fixture contract has changed; review before running.');
-  const cfg={...source,name:'Unique Suite / real desktop deletion invariant',steps:[],fixtures:[...source.fixtures],assertions:[...source.assertions,{op:'assert_text',path:canary,content:source.fixtures.find(f=>f.path===canary).content}],allowedRuntimeChanges:['.obsidian/workspace.json','.obsidian/workspace-mobile.json'],limits:{...source.limits,maxFiles:100,maxBytes:4194304}};
+  // Preserve the original model fixture. The diary may gain strictly validated startup YAML;
+  // the exact runtime diary prefix + original expected model body are checked independently.
+  const cfg={...source,name:'Unique Suite / real desktop deletion invariant',steps:[],fixtures:[...source.fixtures],assertions:[...source.assertions.map(a=>a.path===diary&&a.op==='assert_text'?{op:'assert_exists',path:diary}:a),{op:'assert_text',path:canary,content:source.fixtures.find(f=>f.path===canary).content}],allowedRuntimeChanges:['.obsidian/workspace.json','.obsidian/workspace-mobile.json'],limits:{...source.limits,maxFiles:100,maxBytes:4194304}};
   for(const [filename,expectedHash] of Object.entries(hashes)) {
     const file=path.join(artifactDirectory,filename);
     const st=await lstat(file);
@@ -53,15 +58,68 @@ export async function buildConfig(artifactDirectory, contractPath=path.join(base
   return cfg;
 }
 
-export function validateUniqueStartup(result) {
+export function validateUniqueStartup(result,diaryProof) {
   const generic=validateStartupDiff(result);
   // App-generated files and known plugin startup scaffold are only allowed in startup phase.
   // Original fixtures, binary/plugin sources and plugin data deletion are never allowed.
   return generic.filter(v=>{
     const colon=v.indexOf(': ');
     const kind=v.slice(0,colon), file=v.slice(colon+2);
-    return !(kind==='modified'&&file===pluginData)&&!(kind==='added'&&knownScaffold.has(file));
+    return !(kind==='modified'&&file===pluginData)&&!(kind==='added'&&knownScaffold.has(file))&&!(kind==='modified'&&file===diary&&diaryProof?.normalizationOccurred===true);
   });
+}
+
+// This is deliberately a restricted grammar for the exact five fields emitted by Unique 0.2.13
+// for this synthetic date, not a general-purpose YAML parser. Anchors, aliases, duplicate keys,
+// tags, comments, unexpected values, multiline scalars and arbitrary objects are rejected.
+const expectedScalars=Object.freeze({fecha:'2026-10-16',periodo:'2026-2',tipo:'diario',estado:'archivado'});
+const expectedTags=Object.freeze(['universidad','periodo/2026-2','tipo/diario']);
+const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+function literalValue(raw,expected){return raw===expected||raw===`'${expected}'`||raw===`"${expected}"`;}
+export function validateStartupDiary(value,originalBody){
+  if(typeof value!=='string'||typeof originalBody!=='string')throw new PilotError('Startup diary is not valid UTF-8 text.');
+  if(value===originalBody)return {normalizationOccurred:false,prefix:'',metadata:null};
+  if(!value.startsWith('---\n'))throw new PilotError('Startup diary changed without the expected frontmatter envelope.');
+  const end=value.indexOf('\n---\n',4);
+  if(end<0||end>1024)throw new PilotError('Startup frontmatter delimiter missing or excessive.');
+  const rawHeader=value.slice(4,end),body=value.slice(end+5);
+  // Obsidian may insert exactly one separating blank line after closing YAML.
+  // The preexisting note body itself must match byte-for-byte, including all four links.
+  const separator=body===originalBody?'':body==='\n'+originalBody?'\n':null;
+  if(separator===null)throw new PilotError('Startup diary body or links changed; no baseline accepted.');
+  const lines=rawHeader.split('\n'),seen=new Set(),metadata=Object.create(null);
+  for(let i=0;i<lines.length;i++){
+    const match=/^(fecha|periodo|tipo|estado|tags):(?: (.*))?$/.exec(lines[i]);
+    if(!match||seen.has(match[1]))throw new PilotError('Unexpected or duplicate startup metadata key.');
+    const [,key,raw]=match;seen.add(key);
+    if(key==='tags'){
+      if(raw!==undefined)throw new PilotError('Unexpected startup tags syntax.');
+      const first=/^( {0,2})- (.+)$/.exec(lines[++i]??'');
+      if(!first||![0,2].includes(first[1].length)||!literalValue(first[2],expectedTags[0]))throw new PilotError('Unexpected startup tags.');
+      const indentation=first[1];
+      for(const tag of expectedTags.slice(1)){
+        const entry=/^( {0,2})- (.+)$/.exec(lines[++i]??'');
+        if(!entry||entry[1]!==indentation||!literalValue(entry[2],tag))throw new PilotError('Unexpected startup tags.');
+      }
+      metadata.tags=[...expectedTags];
+    }else{
+      if(!literalValue(raw,expectedScalars[key]))throw new PilotError('Unexpected startup metadata value.');
+      metadata[key]=expectedScalars[key];
+    }
+  }
+  if(seen.size!==5)throw new PilotError('Startup frontmatter is incomplete.');
+  return {normalizationOccurred:true,prefix:value.slice(0,end+5)+separator,metadata};
+}
+export function validateRuntimeDiary(actual,prefix,expectedBody){
+  if(typeof actual!=='string'||actual!==prefix+expectedBody)throw new PilotError('Runtime diary differs from the approved startup header and original expected cleanup body.');
+}
+export function bindDiaryToSnapshot(value,manifest){
+  const entry=manifest?.files?.find(x=>x.path===diary),bytes=Buffer.from(value,'utf8');
+  if(!entry||entry.size!==bytes.length||entry.sha256!==sha(bytes))throw new PilotError('Startup diary content is not bound to the captured snapshot.');
+}
+async function readUtf8File(file){
+  const st=await lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>4194304)throw new PilotError('Diary is not a bounded regular file.');
+  return decoder.decode(await readFile(file));
 }
 
 export function observeDiary(value,expected) {
@@ -120,8 +178,10 @@ export async function executePilot({artifactDirectory,connect,cli=localCli,evide
   const report={schemaVersion:1,evidenceMode,uniqueRevision:UNIQUE_REVISION,uniqueVersion:PLUGIN_VERSION,artifactHashes:hashes,requestedAppVersion:APP_VERSION,actual:null,passed:false};
   let conn;
   try {
-    const cfg=await buildConfig(artifactDirectory,contractPath);
-    const wantedDiary=cfg.assertions.find(x=>x.op==='assert_text'&&x.path===diary).content;
+    const model=await readModelContract(contractPath);
+    const cfg=await buildConfig(artifactDirectory,contractPath,model);
+    const originalBody=model.fixtures.find(x=>x.path===diary).content;
+    const wantedBody=model.assertions.find(x=>x.op==='assert_text'&&x.path===diary).content;
     await writeFile(cfgPath,JSON.stringify(cfg,null,2)+'\n',{flag:'wx'});
     cli(['prepare',cfgPath,workspace]); cli(['snapshot',workspace,'--output',before]);
     const started=performance.now();
@@ -134,8 +194,17 @@ export async function executePilot({artifactDirectory,connect,cli=localCli,evide
     await delay(settleMs);
     cli(['snapshot',workspace,'--output',baseline]);
     report.startupChanges=JSON.parse(cli(['compare',before,baseline,'--json'],[0,1]).stdout);
-    const bootViolations=validateUniqueStartup(report.startupChanges);
+    const startupText=await readUtf8File(path.join(vault,diary));
+    // Capture bounded digest/known-link diagnostics before validation, not arbitrary file contents.
+    report.startupDiaryObservation=observeDiary(startupText,originalBody);
+    bindDiaryToSnapshot(startupText,JSON.parse(await readFile(baseline,'utf8')));
+    const diaryProof=validateStartupDiary(startupText,originalBody);
+    const diaryModified=report.startupChanges.changes.modified.includes(diary);
+    if(diaryModified!==diaryProof.normalizationOccurred)throw new PilotError('Startup diary observation does not agree with the captured manifest.');
+    report.startupNormalization={occurred:diaryProof.normalizationOccurred,metadata:diaryProof.metadata,bodyByteIdentical:true,prefixSha256:sha(Buffer.from(diaryProof.prefix,'utf8')),prefixBytes:Buffer.byteLength(diaryProof.prefix,'utf8')};
+    const bootViolations=validateUniqueStartup(report.startupChanges,diaryProof);
     if(bootViolations.length) throw new PilotError('Unexpected startup change(s); inspect relative-path startup diff.');
+    const wantedDiary=diaryProof.prefix+wantedBody;
     // The genuine plugin receives a real Obsidian vault deletion event. Do not call or duplicate its cleanup handler.
     const opStart=performance.now();
     report.vaultDeleteInvoked=await conn.evalInObsidian({callback:async ({app,obsidianModule})=>{
@@ -157,9 +226,13 @@ export async function executePilot({artifactDirectory,connect,cli=localCli,evide
     // Mismatches remain diagnosable without exporting arbitrary plugin-generated content.
     report.diaryObservation=observeDiary(observedDiary,wantedDiary);
     await conn[Symbol.asyncDispose](); conn=undefined;
+    const afterClose=await readUtf8File(path.join(vault,diary));
+    report.postCloseDiaryObservation=observeDiary(afterClose,wantedDiary);
     const positive=cli(['verify',cfgPath,workspace,'--before',baseline,'--json'],[0,1]);
     report.positiveExit=positive.status;report.positive=JSON.parse(positive.stdout);
     if(positive.status!==0||report.positive.passed!==true||!report.diaryObservation.matchesExpected) throw new PilotError('Actual Unique cleanup differs from the original contract; inspect diary diagnostics and full diff.');
+    validateRuntimeDiary(afterClose,diaryProof.prefix,wantedBody);
+    report.runtimeDiaryExact=true;
     // Controlled negative after the actual app has closed: change only the synthetic canary.
     const canaryFile=path.join(vault,canary),original=await readFile(canaryFile);
     if(!original.equals(Buffer.from(cfg.fixtures.find(x=>x.path===canary).content,'utf8'))) throw new PilotError('Canary differs before controlled negative.');
@@ -167,6 +240,8 @@ export async function executePilot({artifactDirectory,connect,cli=localCli,evide
     const negative=cli(['verify',cfgPath,workspace,'--before',baseline,'--json'],[1]);
     report.negativeExit=negative.status;report.negative=JSON.parse(negative.stdout);
     validateControlledNegative(report.negative,cfg.assertions);
+    validateRuntimeDiary(await readUtf8File(path.join(vault,diary)),diaryProof.prefix,wantedBody);
+    report.negativeDiaryExact=true;
     report.passed=true;
   } catch(error) { report.error=error instanceof PilotError?error.message:'Runner or filesystem operation failed; inspect CI logs.'; }
   finally {

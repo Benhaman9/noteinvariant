@@ -1,0 +1,17 @@
+{
+  "baseNoteInvariantCommit": "81a0ad9b4f2ec463e57a21622d005b05f99152cd",
+  "uniqueCommit": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+  "uniqueCoreSourceSha256": "b2c77bf852ffe155659859c74373dc5b6b23c973cbc00afc1d0402a0dc869835",
+  "firstRuntimeArtifactZipSha256": "fb64727b7c0c1b7ada5159dbe51470e11bbb22e0ec8c8ae6d524f67affad983d",
+  "firstRuntimeReportSha256": "d64a3a7b2fbe23ca19615f9c20d72b5acef1e53c2682d3c20481f32996e8cc2f",
+  "actualFirstStartupLoaded": true,
+  "actualFirstStartupPassed": false,
+  "actualFirstDeleteReached": false,
+  "actualFirstNegativeReached": false,
+  "startupMutationCause": "inferred from pinned source; actual changed diary bytes not available",
+  "newRuntimeRunExecuted": false,
+  "normalizationHarnessPassed": 19,
+  "pythonSuitePassed": 40,
+  "strictParser": "fixed literal grammar for five exact keys/values and three ordered tags, duplicate/extra/unsafe syntax rejected; byte-identical body; snapshot digest binding",
+  "runtimePositiveAndNegativeDiaryCheck": "exact approved prefix plus original model expected body, checked after app closes and after canary mutation"
+}

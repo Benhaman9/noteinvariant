@@ -1,0 +1,27 @@
+✔ boot exceptions narrowly scoped and file deletion never allowed (1.503321ms)
+✔ verified artifacts match original fixture contract; mismatch fails closed (11.277093ms)
+✔ scripted harness positive and controlled canary negative (364.6775ms)
+✔ scripted harness normalized startup and exact cleanup (349.943814ms)
+✔ scripted harness normalized startup with missing link (216.626997ms)
+✔ scripted harness normalization with duplicate field (218.324982ms)
+✔ scripted harness wrong app (111.627721ms)
+✔ scripted harness wrong vault (114.306112ms)
+✔ scripted harness active external calendar (109.649044ms)
+✔ scripted harness startup corruption (216.17262ms)
+✔ controlled negative rejects any missing category and wrong assertion result (0.935523ms)
+✔ report does not emit arbitrary diary contents (0.134543ms)
+✔ real-CLI late target restoration rejects controlled negative even though sole unexpected mutation is canary (351.547177ms)
+✔ negative must carry canary assertion failure, not just a diff mismatch (349.221954ms)
+✔ successful report contains only documented synthetic diary text and no local workspace or plugin source content (349.329707ms)
+✔ strict startup normalization accepts exact expected metadata and no body loss (0.689121ms)
+✔ strict startup normalization rejects wrong fields, unsafe YAML, missing body and link loss (0.378692ms)
+✔ validated diary bytes must match snapshot digest as well as path (0.175275ms)
+✔ controlled negative rejects late diary corruption even though core path changes remain expected (353.473766ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3204.82152

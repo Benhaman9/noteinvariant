@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "evidenceMode": "real-obsidian-unique-pilot",
+  "uniqueRevision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+  "uniqueVersion": "0.2.13",
+  "artifactHashes": {
+    "manifest.json": "07a7300e58ecb3305319224ca696b84ef0c38326d0574bf052ddf1942056a881",
+    "main.js": "d0602298ef654236900e79544e50aa0d5a209798adf92dfa4ec9c4091ad215cf",
+    "styles.css": "f649d3723518c3c7b9e8db0157a2ff090919b2bbc758393c41fd49aa1b7ffbe0"
+  },
+  "requestedAppVersion": "1.16.2",
+  "actual": {
+    "appVersion": "1.16.2",
+    "pluginVersion": "0.2.13",
+    "loaded": true,
+    "layoutReady": true,
+    "indexed": true,
+    "diaryRecognized": true,
+    "diaryLinks": 4,
+    "feeds": 0,
+    "autoSync": false,
+    "googleImport": false,
+    "hasGoogleToken": false,
+    "hasGoogleSecret": false
+  },
+  "passed": false,
+  "bootAndIndexMs": 2429,
+  "startupChanges": {
+    "changes": {
+      "added": [
+        ".obsidian/app.json",
+        ".obsidian/appearance.json",
+        ".obsidian/core-plugins.json",
+        ".obsidian/workspace.json",
+        "00 Inicio/Guia de inicio.md",
+        "Sistema/Agenda/Historial.md",
+        "Sistema/Agenda/README.md"
+      ],
+      "deleted": [],
+      "modified": [
+        ".obsidian/community-plugins.json",
+        ".obsidian/plugins/unique-suite/data.json",
+        "Diario/2026-10/2026-10-16.md"
+      ]
+    },
+    "mode": "manifest-comparison",
+    "passed": false,
+    "schemaVersion": 1
+  },
+  "error": "Unexpected startup change(s); inspect relative-path startup diff."
+}
