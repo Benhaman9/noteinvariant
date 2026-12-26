@@ -1,0 +1,124 @@
+name: Optional Unique Suite real desktop pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unique-real-obsidian:
+    # Explicit, manual invocation from the trusted default branch only.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        obsidian: ['1.16.2']
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+      - run: python -m pip install .
+      - working-directory: examples/real-obsidian
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - working-directory: examples/real-obsidian
+        env:
+          NOTEINVARIANT_TEST_CLI: '1'
+        run: npm test
+      - name: Prepare verified official installer and Chromium helper
+        env:
+          OBSIDIAN_VERSION: ${{ matrix.obsidian }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(id -u)" != 0
+          case "$OBSIDIAN_VERSION" in
+            1.16.2) ;;
+            *) exit 1 ;;
+          esac
+          stage="$(mktemp -d "$RUNNER_TEMP/noteinvariant-installer.XXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 180 --max-filesize 128459347 \
+            --output "$stage/installer.tar.gz" \
+            "https://github.com/obsidianmd/obsidian-releases/releases/download/v$OBSIDIAN_VERSION/obsidian-$OBSIDIAN_VERSION.tar.gz"
+          python examples/real-obsidian/prepare-linux-installer.py "$OBSIDIAN_VERSION" "$stage/installer.tar.gz" "$stage/shell"
+          dest="/opt/noteinvariant-obsidian-$OBSIDIAN_VERSION"
+          # No root extraction or root app execution. The verified helper alone receives setuid.
+          sudo -n mkdir -m 0755 -- "$dest"
+          sudo -n mv -- "$stage/shell" "$dest/shell"
+          sudo -n chown root:root -- "$dest/shell" "$dest/shell/chrome-sandbox"
+          sudo -n chmod 0755 -- "$dest/shell"
+          sudo -n chmod 4755 -- "$dest/shell/chrome-sandbox"
+          test "$(stat -c '%u:%g:%a' "$dest/shell/chrome-sandbox")" = '0:0:4755'
+          mkdir -p "$RUNNER_TEMP/noteinvariant-app-tmp/obsidian-integration-testing/shell-cache"
+          ln -s "$dest/shell" "$RUNNER_TEMP/noteinvariant-app-tmp/obsidian-integration-testing/shell-cache/$OBSIDIAN_VERSION"
+          rm -f -- "$stage/installer.tar.gz"
+      - name: Obtain and verify exactly the checked-in Unique artifacts
+        run: |
+          set -euo pipefail
+          revision=ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd
+          stage="$RUNNER_TEMP/noteinvariant-unique-artifacts"
+          mkdir -m 0700 -- "$stage"
+          git init --bare --quiet "$stage/source.git"
+          GIT_TERMINAL_PROMPT=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+            git -C "$stage/source.git" -c credential.helper= fetch --no-tags --depth=1 \
+            https://github.com/Benhaman9/unique-suite.git "$revision"
+          test "$(git -C "$stage/source.git" rev-parse FETCH_HEAD)" = "$revision"
+          mkdir -- "$stage/files"
+          for name in manifest.json main.js styles.css; do
+            git -C "$stage/source.git" cat-file blob "$revision:$name" > "$stage/files/$name"
+          done
+          ( cd "$stage/files"; sha256sum --strict -c <<'CHECKSUMS'
+          07a7300e58ecb3305319224ca696b84ef0c38326d0574bf052ddf1942056a881  manifest.json
+          d0602298ef654236900e79544e50aa0d5a209798adf92dfa4ec9c4091ad215cf  main.js
+          f649d3723518c3c7b9e8db0157a2ff090919b2bbc758393c41fd49aa1b7ffbe0  styles.css
+          CHECKSUMS
+          )
+      - name: Test pilot harness without launching app
+        working-directory: examples/real-obsidian
+        env:
+          NOTEINVARIANT_TEST_UNIQUE_ARTIFACTS: ${{ runner.temp }}/noteinvariant-unique-artifacts/files
+        run: node --test test/unique-pilot.test.mjs
+      - name: Run isolated-profile Unique Suite pilot (no account or calendar feeds)
+        working-directory: examples/real-obsidian
+        run: |
+          set -euo pipefail
+          clean_home="$RUNNER_TEMP/noteinvariant-unique-home"
+          mkdir -m 0700 -- "$clean_home"
+          # No inherited GitHub/API authentication environment. No persistent profile or existing vault.
+          env -i PATH="$PATH" HOME="$clean_home" XDG_CONFIG_HOME="$clean_home/config" \
+            XDG_CACHE_HOME="$clean_home/cache" TMPDIR="$RUNNER_TEMP/noteinvariant-app-tmp" \
+            LANG=C.UTF-8 CI=true RUNNER_ENVIRONMENT=github-hosted \
+            NOTEINVARIANT_ENABLE_REAL_OBSIDIAN=1 \
+            xvfb-run -a node unique-pilot.mjs "$RUNNER_TEMP/noteinvariant-unique-artifacts/files" report-unique-1.16.2.json
+      - name: Remove Chromium helper privilege
+        if: always()
+        env:
+          OBSIDIAN_VERSION: ${{ matrix.obsidian }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          case "$OBSIDIAN_VERSION" in
+            1.16.2) ;;
+            *) exit 1 ;;
+          esac
+          helper="/opt/noteinvariant-obsidian-$OBSIDIAN_VERSION/shell/chrome-sandbox"
+          if test -f "$helper"; then
+            test ! -L "$helper"
+            sudo -n chmod u-s -- "$helper"
+            sudo -n rm -f -- "$helper"
+          fi
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: unique-real-obsidian-${{ matrix.obsidian }}
+          path: examples/real-obsidian/report-unique-*.json
+          if-no-files-found: ignore
+          retention-days: 7

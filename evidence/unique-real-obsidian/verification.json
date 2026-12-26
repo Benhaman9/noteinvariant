@@ -1,0 +1,25 @@
+{
+  "actualObsidianExecuted": false,
+  "actualUniqueExecuted": false,
+  "offlineHarnessPassed": 12,
+  "offlineHarnessFailed": 0,
+  "applicationTarget": "1.16.2",
+  "uniqueRevision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+  "noteinvariantRevision": "fe9b5b7f94d4d81b6ba5cf2e43cd67e735d36564",
+  "artifactHashes": {
+    "manifest.json": "07a7300e58ecb3305319224ca696b84ef0c38326d0574bf052ddf1942056a881",
+    "main.js": "d0602298ef654236900e79544e50aa0d5a209798adf92dfa4ec9c4091ad215cf",
+    "styles.css": "f649d3723518c3c7b9e8db0157a2ff090919b2bbc758393c41fd49aa1b7ffbe0"
+  },
+  "releaseCopiesByteIdentical": true,
+  "workflowYAMLValid": true,
+  "shellSyntaxValidated": true,
+  "reasonRealNotRun": "Cloud computer lacks DISPLAY and Xvfb; OS isolation unavailable in previous checks; optional trusted manual CI prepared.",
+  "pythonTestsPassed": 40,
+  "pythonTestsFailed": 0,
+  "negativeControlRequiresNoMissingExpectedChanges": true,
+  "negativeControlRequiresExactCanaryContentAssertionFailure": true,
+  "lateTargetRestorationRegressionRejected": true,
+  "arbitraryObservedDiaryTextExcluded": true,
+  "reportPrivacyTestsPassed": true
+}
