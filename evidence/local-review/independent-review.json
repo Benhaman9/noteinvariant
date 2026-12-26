@@ -1,0 +1,663 @@
+{
+  "package": "noteinvariant",
+  "total": 109,
+  "passed": 109,
+  "failed": [],
+  "details": [
+    {
+      "case": "baseline run",
+      "pass": true,
+      "rc": 0,
+      "detail": "nexpected\": {\n      \"added\": [],\n      \"deleted\": [],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 3.864,\n    \"elapsedMs\": 3.858,\n    \"peakPythonBytes\": 20588,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": true,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "CRUD migration and content assertions",
+      "pass": true,
+      "rc": 0,
+      "detail": "psedMs\": 0.938,\n      \"index\": 2,\n      \"op\": \"append\",\n      \"passed\": true,\n      \"path\": \"dir/B.md\"\n    },\n    {\n      \"elapsedMs\": 0.872,\n      \"index\": 3,\n      \"op\": \"create\",\n      \"passed\": true,\n      \"path\": \"New.md\"\n    },\n    {\n      \"elapsedMs\": 0.686,\n      \"index\": 4,\n      \"op\": \"assert_text\",\n      \"passed\": true,\n      \"path\": \"dir/B.md\"\n    },\n    {\n      \"elapsedMs\": 0.373,\n      \"index\": 5,\n      \"op\": \"assert_missing\",\n      \"passed\": true,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "unexpected modification detected",
+      "pass": true,
+      "rc": 1,
+      "detail": "apsedMs\": 1.387,\n      \"index\": 2,\n      \"op\": \"append\",\n      \"passed\": true,\n      \"path\": \"dir/B.md\"\n    },\n    {\n      \"elapsedMs\": 0.936,\n      \"index\": 3,\n      \"op\": \"create\",\n      \"passed\": true,\n      \"path\": \"New.md\"\n    },\n    {\n      \"elapsedMs\": 0.813,\n      \"index\": 4,\n      \"op\": \"assert_text\",\n      \"passed\": true,\n      \"path\": \"dir/B.md\"\n    },\n    {\n      \"elapsedMs\": 0.35,\n      \"index\": 5,\n      \"op\": \"assert_missing\",\n      \"passed\": true,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "refuse path '../escape.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x/../../escape.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path '/tmp/escape.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: ''\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'C:/outside.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'C:'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'C:\\\\outside.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'C:\\\\\\\\outside.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path '//server/share.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: ''\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x\\\\y.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'x\\\\\\\\y.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'dir//a.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: ''\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x/./a.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '.'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x/.'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '.'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x/..'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x\\x00.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'x\\\\x00.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'x\\n.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'x\\\\n.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'name:ads'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'name:ads'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'CON'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'CON'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'NUL.txt'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'NUL.txt'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'COM1.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'COM1.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'LPT9.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'LPT9.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'COM\\xb9.txt'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'COM\u00b9.txt'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'name.'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'name.'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'name '",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'name '\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'e\\u0301.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'e\u0301.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'a\\u202e.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'a\\\\u202e.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path '\\ud800.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '\\\\ud800.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "refuse path 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reject fixture collision ('Same.md', 'same.md')",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"case-colliding fixture paths: 'same.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reject fixture collision ('A/x.md', 'a/y.md')",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"case-colliding fixture paths: 'a'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reject fixture collision ('leaf', 'leaf/sub.md')",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"fixture file/directory conflict\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reject fixture collision ('dir/sub.md', 'dir')",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"fixture file/directory conflict\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reject fixture collision ('Case.md', 'Case.md')",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"duplicate fixture path: 'Case.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "unknown operation",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"step 1: unknown operation\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "unknown config key",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"contract: unsupported ['anything'], missing []\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "boolean maxFiles",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"maxFiles must be an integer in [1, 20000]\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "negative byte budget",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"maxBytes must be an integer in [1, 134217728]\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "fixture file budget",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"fixture count exceeds limit\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "fixture byte budget",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"fixture content exceeds byte limit\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "generate bound",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"generatedNotes must be an integer in [0, 2000]\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "duplicate changed categories",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"one path cannot be expected in multiple change categories\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "step path traversal",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "rename destination traversal",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "assertion failure",
+      "pass": true,
+      "rc": 1,
+      "detail": "0\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.354,\n    \"elapsedMs\": 4.356,\n    \"peakPythonBytes\": 21344,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.439,\n      \"error\": \"file content differs from expected UTF-8 text\",\n      \"index\": 1,\n      \"op\": \"assert_text\",\n      \"passed\": false,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "creating existing file forbidden",
+      "pass": true,
+      "rc": 1,
+      "detail": "maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.467,\n    \"elapsedMs\": 4.468,\n    \"peakPythonBytes\": 21334,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.457,\n      \"error\": \"refusing to overwrite existing file\",\n      \"index\": 1,\n      \"op\": \"create\",\n      \"passed\": false,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "writing missing file forbidden",
+      "pass": true,
+      "rc": 1,
+      "detail": " \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.031,\n    \"elapsedMs\": 4.034,\n    \"peakPythonBytes\": 21294,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.397,\n      \"error\": \"required tracked file missing\",\n      \"index\": 1,\n      \"op\": \"write\",\n      \"passed\": false,\n      \"path\": \"absent.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "rename cannot overwrite existing file",
+      "pass": true,
+      "rc": 1,
+      "detail": " \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 5.393,\n    \"elapsedMs\": 5.394,\n    \"peakPythonBytes\": 21404,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 1.067,\n      \"error\": \"rename destination already exists\",\n      \"index\": 1,\n      \"op\": \"rename\",\n      \"passed\": false,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "append cumulative byte budget enforced",
+      "pass": true,
+      "rc": 1,
+      "detail": "riant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.936,\n      \"index\": 1,\n      \"op\": \"append\",\n      \"passed\": true,\n      \"path\": \"A.md\"\n    },\n    {\n      \"elapsedMs\": 0.447,\n      \"error\": \"mutation would exceed file count or byte limit\",\n      \"index\": 2,\n      \"op\": \"append\",\n      \"passed\": false,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "step case collision",
+      "pass": true,
+      "rc": 1,
+      "detail": "es\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.022,\n    \"elapsedMs\": 4.238,\n    \"peakPythonBytes\": 21389,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.233,\n      \"error\": \"case-colliding path\",\n      \"index\": 1,\n      \"op\": \"create\",\n      \"passed\": false,\n      \"path\": \"a.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "duplicate json",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid JSON: duplicate JSON key: 'schemaVersion'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "nonfinite json",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid JSON: invalid JSON constant: NaN\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "invalid utf8",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid JSON: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "deeply nested",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"contract must be an object\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "existing workspace file no-clobber",
+      "pass": true,
+      "rc": 2,
+      "detail": "ERROR: workspace must not already exist\n"
+    },
+    {
+      "case": "existing workspace dir no-clobber",
+      "pass": true,
+      "rc": 2,
+      "detail": "ERROR: workspace must not already exist\n"
+    },
+    {
+      "case": "snapshot refuses file symlink",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point: 'danger.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot refuses directory symlink",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point: 'danger.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot refuses hardlink",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"links, hardlinks and nonregular files are forbidden\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot refuses FIFO",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"nonregular file: 'danger.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot output existing file no-clobber",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid input or filesystem operation failed (FileExistsError)\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot output existing symlink no-clobber",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point not allowed: link.json\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot output symlink parent refusal",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point not allowed: dirlink\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot rejects replaced vault symlink",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point not allowed: vault\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot good",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "snapshot data minimization",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "second snapshot good",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "unchanged comparison",
+      "pass": true,
+      "rc": 0,
+      "detail": "{\n  \"changes\": {\n    \"added\": [],\n    \"deleted\": [],\n    \"modified\": []\n  },\n  \"mode\": \"manifest-comparison\",\n  \"passed\": true,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "unmarked workspace refusal",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid JSON: not found: .noteinvariant.json\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "assertion failure avoids note content",
+      "pass": true,
+      "rc": 1,
+      "detail": "0\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.665,\n    \"elapsedMs\": 4.666,\n    \"peakPythonBytes\": 21366,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"declarative-filesystem\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": [\n    {\n      \"elapsedMs\": 0.448,\n      \"error\": \"file content differs from expected UTF-8 text\",\n      \"index\": 1,\n      \"op\": \"assert_text\",\n      \"passed\": false,\n      \"path\": \"A.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "case": "external baseline",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "external workflow correct expected mutation",
+      "pass": true,
+      "rc": 0,
+      "detail": " \"unexpected\": {\n      \"added\": [],\n      \"deleted\": [],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 3.392,\n    \"elapsedMs\": 3.394,\n    \"peakPythonBytes\": 14502,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"external-unverified\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": true,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "external postcondition detects wrong content",
+      "pass": true,
+      "rc": 1,
+      "detail": "  \"unexpected\": {\n      \"added\": [],\n      \"deleted\": [],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 4.899,\n    \"elapsedMs\": 4.9,\n    \"peakPythonBytes\": 14400,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"external-unverified\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "external detects unexpectedly deleted file",
+      "pass": true,
+      "rc": 1,
+      "detail": "ded\": [],\n      \"deleted\": [\n        \"dir/B.md\"\n      ],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 2.859,\n    \"elapsedMs\": 2.86,\n    \"peakPythonBytes\": 13782,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"external-unverified\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "second workspace",
+      "pass": true,
+      "rc": 0,
+      "detail": "PASS | workspace-preparation | workspace-preparation\nWorkspace: <synthetic-workspace>\n"
+    },
+    {
+      "case": "cross-workspace baseline rejected",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"snapshot belongs to a different workspace or contract\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reserved DOS names 'CONIN$'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'CONIN$'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reserved DOS names 'CONOUT$.md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'CONOUT$.md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reserved DOS names 'NUL .txt'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'NUL .txt'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "reserved DOS names 'CON .md'",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: 'CON .md'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "deterministic preparation #2",
+      "pass": true,
+      "rc": 0,
+      "detail": "PASS | workspace-preparation | workspace-preparation\nWorkspace: <synthetic-workspace>\n"
+    },
+    {
+      "case": "snapshot generated fixture A",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "snapshot generated fixture B",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "deterministic generation, unique workspace IDs",
+      "pass": true,
+      "rc": null,
+      "detail": ""
+    },
+    {
+      "case": "different workspace compare content equality",
+      "pass": true,
+      "rc": 0,
+      "detail": "{\n  \"changes\": {\n    \"added\": [],\n    \"deleted\": [],\n    \"modified\": []\n  },\n  \"mode\": \"manifest-comparison\",\n  \"passed\": true,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "changed generated manifest capture",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "compare emits exact changed path and exit 1",
+      "pass": true,
+      "rc": 1,
+      "detail": "{\n  \"changes\": {\n    \"added\": [],\n    \"deleted\": [],\n    \"modified\": [\n      \"A.md\"\n    ]\n  },\n  \"mode\": \"manifest-comparison\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot output inside vault rejected",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"snapshot output must be outside the workspace\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "runtime metadata permitted and visible",
+      "pass": true,
+      "rc": 0,
+      "detail": "  \"unexpected\": {\n      \"added\": [],\n      \"deleted\": [],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 2.45,\n    \"elapsedMs\": 2.445,\n    \"peakPythonBytes\": 14045,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"external-unverified\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": true,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "unexpected plugin settings file detected",
+      "pass": true,
+      "rc": 1,
+      "detail": "bsidian/plugins/data.json\"\n      ],\n      \"deleted\": [],\n      \"modified\": []\n    }\n  },\n  \"limits\": {\n    \"maxBytes\": 33554432,\n    \"maxElapsedMs\": 60000,\n    \"maxFiles\": 2000,\n    \"maxStepMs\": 3000\n  },\n  \"metrics\": {\n    \"cpuMs\": 2.85,\n    \"elapsedMs\": 2.845,\n    \"peakPythonBytes\": 14435,\n    \"scope\": \"NoteInvariant Python process; not Obsidian/plugin process\"\n  },\n  \"mode\": \"external-unverified\",\n  \"name\": \"review synthetic contract\",\n  \"passed\": false,\n  \"schemaVersion\": 1,\n  \"steps\": []\n}\n"
+    },
+    {
+      "case": "wildcard runtime exception forbidden",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '*'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "note path runtime exception forbidden",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"allowedRuntimeChanges accepts exact Obsidian workspace metadata paths only\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot byte budget rejects oversized file",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"read exceeds byte limit\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot file count budget",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"file count limit exceeded\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot excessive empty directories budget",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"directory limit exceeded\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "valid compare manifest capture",
+      "pass": true,
+      "rc": 0,
+      "detail": ""
+    },
+    {
+      "case": "compare rejects invalid digest",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"invalid manifest size or SHA-256 digest\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects duplicate file entry",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"duplicate or case-colliding manifest file\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects oversized file entry",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"file size must be an integer in [0, 134217728]\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects traversal path",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"unsafe/nonportable path component: '..'\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects unknown key",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"manifest: unsupported ['unsafe'], missing []\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects case path collision",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"duplicate or case-colliding manifest file\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "compare rejects file directory conflict",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"manifest file/directory conflict\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "static inspect does not execute plugin, declared version statuses",
+      "pass": true,
+      "rc": 0,
+      "detail": " {\n      \"appVersion\": \"1.4.0\",\n      \"status\": \"meets-declared-minimum\"\n    }\n  ],\n  \"errors\": [],\n  \"mainJsPresent\": true,\n  \"mode\": \"static-plugin-metadata\",\n  \"passed\": true,\n  \"plugin\": {\n    \"id\": \"review-fixture\",\n    \"isDesktopOnly\": false,\n    \"minAppVersion\": \"1.4.0\",\n    \"name\": \"Review Fixture\",\n    \"version\": \"1.2.3\"\n  },\n  \"schemaVersion\": 1,\n  \"scope\": \"Declared metadata only. Neither runtime compatibility nor plugin safety was tested.\",\n  \"versionMappings\": 1,\n  \"warnings\": []\n}\n"
+    },
+    {
+      "case": "static manifest versions disagreement",
+      "pass": true,
+      "rc": 1,
+      "detail": " \"compatibility\": [],\n  \"errors\": [\n    \"versions.json disagrees with manifest minAppVersion\"\n  ],\n  \"mainJsPresent\": true,\n  \"mode\": \"static-plugin-metadata\",\n  \"passed\": false,\n  \"plugin\": {\n    \"id\": \"review-fixture\",\n    \"isDesktopOnly\": false,\n    \"minAppVersion\": \"1.4.0\",\n    \"name\": \"Review Fixture\",\n    \"version\": \"1.2.3\"\n  },\n  \"schemaVersion\": 1,\n  \"scope\": \"Declared metadata only. Neither runtime compatibility nor plugin safety was tested.\",\n  \"versionMappings\": 1,\n  \"warnings\": []\n}\n"
+    },
+    {
+      "case": "static inspector rejects symlink main.js",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"link/reparse point not allowed: main.js\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "tampered marker baseline binding refusal",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"baseline workspace binding mismatch\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "snapshot refuses replaced ordinary directory",
+      "pass": true,
+      "rc": 2,
+      "detail": "{\n  \"error\": \"vault directory identity changed; use a fresh workspace\",\n  \"mode\": \"error\",\n  \"passed\": false,\n  \"schemaVersion\": 1\n}\n"
+    },
+    {
+      "case": "inspect permits SemVer prerelease/build with policy warning",
+      "pass": true,
+      "rc": 0,
+      "detail": "\n  \"passed\": true,\n  \"plugin\": {\n    \"id\": \"review-semver\",\n    \"isDesktopOnly\": false,\n    \"minAppVersion\": \"1.4.0\",\n    \"name\": \"Review Fixture\",\n    \"version\": \"1.2.3-beta.1+build.2\"\n  },\n  \"schemaVersion\": 1,\n  \"scope\": \"Declared metadata only. Neither runtime compatibility nor plugin safety was tested.\",\n  \"versionMappings\": null,\n  \"warnings\": [\n    \"plugin version has SemVer prerelease/build labels; verify your distribution policy\",\n    \"main.js absent; source may require building\"\n  ]\n}\n"
+    },
+    {
+      "case": "inspect rejects invalid SemVer numeric prerelease leading zero",
+      "pass": true,
+      "rc": 1,
+      "detail": "\"version is not valid SemVer\"\n  ],\n  \"mainJsPresent\": false,\n  \"mode\": \"static-plugin-metadata\",\n  \"passed\": false,\n  \"plugin\": {\n    \"id\": \"review-semver\",\n    \"isDesktopOnly\": false,\n    \"minAppVersion\": \"1.4.0\",\n    \"name\": \"Review Fixture\",\n    \"version\": \"1.2.3-beta.01\"\n  },\n  \"schemaVersion\": 1,\n  \"scope\": \"Declared metadata only. Neither runtime compatibility nor plugin safety was tested.\",\n  \"versionMappings\": null,\n  \"warnings\": [\n    \"main.js absent; source may require building\"\n  ]\n}\n"
+    }
+  ],
+  "note": "Independent Linux/Python 3.12.16 CLI review; temporary absolute paths redacted. No actual Obsidian or plugin runtime claim."
+}

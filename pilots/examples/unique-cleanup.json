@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "name": "Unique Suite / deletion invariant (model)",
+  "seed": 20261226,
+  "fixtures": [
+    {
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal [[Folder/Note|reference]] text\n- [[Other/Note]]\n- [[Note]]\n- [[Folder/Note]]\n"
+    },
+    {
+      "path": "Folder/Note.md",
+      "content": "# Delete only this note\n"
+    },
+    {
+      "path": "Other/Note.md",
+      "content": "# Same basename, distinct note\n"
+    },
+    {
+      "path": "Private-marker.md",
+      "content": "Synthetic unrelated canary, not personal material.\n"
+    }
+  ],
+  "steps": [
+    {
+      "op": "delete",
+      "path": "Folder/Note.md"
+    },
+    {
+      "op": "write",
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+    },
+    {
+      "op": "assert_text",
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+    },
+    {
+      "op": "assert_missing",
+      "path": "Folder/Note.md"
+    },
+    {
+      "op": "assert_text",
+      "path": "Other/Note.md",
+      "content": "# Same basename, distinct note\n"
+    }
+  ],
+  "expectedChanges": {
+    "added": [],
+    "modified": [
+      "Diario/2026-10/2026-10-16.md"
+    ],
+    "deleted": [
+      "Folder/Note.md"
+    ]
+  },
+  "limits": {
+    "maxFiles": 32,
+    "maxBytes": 65536,
+    "maxStepMs": 5000,
+    "maxElapsedMs": 10000
+  },
+  "assertions": [
+    {
+      "op": "assert_text",
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+    },
+    {
+      "op": "assert_missing",
+      "path": "Folder/Note.md"
+    },
+    {
+      "op": "assert_text",
+      "path": "Other/Note.md",
+      "content": "# Same basename, distinct note\n"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Opt-in required: NOTEINVARIANT_ENABLE_REAL_OBSIDIAN=1. Use a dedicated disposable CI runner, not a personal machine.
+Opt-in denied exit: 2

@@ -1,0 +1,17 @@
+✔ exact versions only (0.817004ms)
+✔ startup metadata is visible and exact paths only (0.536501ms)
+✔ config contains only the synthetic fixture plugin and known metadata exceptions (4.738688ms)
+✔ mock integration: filesystem bridge and plugin migration (336.558904ms)
+✔ mock integration: startup note corruption (207.681274ms)
+✔ mock integration: post-action note corruption (256.329632ms)
+✔ mock integration: wrong app version (127.47699ms)
+✔ mock integration: wrong vault path (158.469278ms)
+✔ mock integration: plugin not loaded (126.859532ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1304.65596

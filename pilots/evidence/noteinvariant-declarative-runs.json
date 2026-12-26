@@ -1,0 +1,612 @@
+[
+  {
+    "actualExit": 0,
+    "config": "examples/pdf-export-contract.json",
+    "expectedExit": 0,
+    "report": {
+      "after": {
+        "bytes": 207,
+        "files": 4
+      },
+      "assertions": [
+        {
+          "elapsedMs": 0.83,
+          "index": 1,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Notes/Expedition.md"
+        },
+        {
+          "elapsedMs": 0.877,
+          "index": 2,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Exports/previous.pdf"
+        }
+      ],
+      "before": {
+        "bytes": 148,
+        "files": 3
+      },
+      "changes": {
+        "actual": {
+          "added": [
+            "Exports/expedition.pdf"
+          ],
+          "deleted": [],
+          "modified": []
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [
+            "Exports/expedition.pdf"
+          ],
+          "deleted": [],
+          "modified": []
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": true,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 9.818,
+        "elapsedMs": 9.82,
+        "peakPythonBytes": 22738,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "PDF Digital Signature / export side-effect model",
+      "passed": true,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 1.542,
+          "index": 1,
+          "op": "create",
+          "passed": true,
+          "path": "Exports/expedition.pdf"
+        },
+        {
+          "elapsedMs": 0.695,
+          "index": 2,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Notes/Expedition.md"
+        },
+        {
+          "elapsedMs": 0.855,
+          "index": 3,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Exports/previous.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "actualExit": 1,
+    "config": "examples/pdf-export-regression.json",
+    "expectedExit": 1,
+    "report": {
+      "after": {
+        "bytes": 223,
+        "files": 4
+      },
+      "assertions": [],
+      "before": {
+        "bytes": 148,
+        "files": 3
+      },
+      "changes": {
+        "actual": {
+          "added": [
+            "Exports/expedition.pdf"
+          ],
+          "deleted": [],
+          "modified": [
+            "Notes/Expedition.md"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [
+            "Exports/expedition.pdf"
+          ],
+          "deleted": [],
+          "modified": []
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": false,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            "Notes/Expedition.md"
+          ]
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 7.51,
+        "elapsedMs": 7.51,
+        "peakPythonBytes": 22682,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "PDF Digital Signature / injected unintended Markdown change",
+      "passed": false,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 1.465,
+          "index": 1,
+          "op": "create",
+          "passed": true,
+          "path": "Exports/expedition.pdf"
+        },
+        {
+          "elapsedMs": 0.989,
+          "index": 2,
+          "op": "append",
+          "passed": true,
+          "path": "Notes/Expedition.md"
+        }
+      ]
+    }
+  },
+  {
+    "actualExit": 0,
+    "config": "examples/security-update-contract.json",
+    "expectedExit": 0,
+    "report": {
+      "after": {
+        "bytes": 324,
+        "files": 4
+      },
+      "assertions": [
+        {
+          "elapsedMs": 1.595,
+          "index": 1,
+          "op": "assert_text",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/data.json"
+        },
+        {
+          "elapsedMs": 0.685,
+          "index": 2,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Journal/Entry.md"
+        }
+      ],
+      "before": {
+        "bytes": 313,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            ".obsidian/plugins/demo-plugin/main.js",
+            ".obsidian/plugins/demo-plugin/manifest.json"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            ".obsidian/plugins/demo-plugin/main.js",
+            ".obsidian/plugins/demo-plugin/manifest.json"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": true,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 15.037,
+        "elapsedMs": 15.044,
+        "peakPythonBytes": 23738,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "Security patches / distribution update model",
+      "passed": true,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 1.754,
+          "index": 1,
+          "op": "write",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/main.js"
+        },
+        {
+          "elapsedMs": 1.768,
+          "index": 2,
+          "op": "write",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/manifest.json"
+        },
+        {
+          "elapsedMs": 1.471,
+          "index": 3,
+          "op": "assert_text",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/data.json"
+        },
+        {
+          "elapsedMs": 0.7,
+          "index": 4,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Journal/Entry.md"
+        }
+      ]
+    }
+  },
+  {
+    "actualExit": 1,
+    "config": "examples/security-update-regression.json",
+    "expectedExit": 1,
+    "report": {
+      "after": {
+        "bytes": 290,
+        "files": 4
+      },
+      "assertions": [],
+      "before": {
+        "bytes": 313,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            ".obsidian/plugins/demo-plugin/data.json",
+            ".obsidian/plugins/demo-plugin/main.js",
+            ".obsidian/plugins/demo-plugin/manifest.json"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            ".obsidian/plugins/demo-plugin/main.js",
+            ".obsidian/plugins/demo-plugin/manifest.json"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": false,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": [
+            ".obsidian/plugins/demo-plugin/data.json"
+          ]
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 12.404,
+        "elapsedMs": 12.406,
+        "peakPythonBytes": 23660,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "Security patches / injected settings overwrite",
+      "passed": false,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 1.73,
+          "index": 1,
+          "op": "write",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/main.js"
+        },
+        {
+          "elapsedMs": 1.614,
+          "index": 2,
+          "op": "write",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/manifest.json"
+        },
+        {
+          "elapsedMs": 1.627,
+          "index": 3,
+          "op": "write",
+          "passed": true,
+          "path": ".obsidian/plugins/demo-plugin/data.json"
+        }
+      ]
+    }
+  },
+  {
+    "actualExit": 1,
+    "config": "examples/unique-cleanup-regression.json",
+    "expectedExit": 1,
+    "report": {
+      "after": {
+        "bytes": 118,
+        "files": 2
+      },
+      "assertions": [],
+      "before": {
+        "bytes": 216,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md",
+            "Other/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": false,
+        "unexpected": {
+          "added": [],
+          "deleted": [
+            "Other/Note.md"
+          ],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 8.819,
+        "elapsedMs": 8.819,
+        "peakPythonBytes": 23270,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "Unique Suite / injected unintended same-name deletion",
+      "passed": false,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 0.702,
+          "index": 1,
+          "op": "delete",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 1.438,
+          "index": 2,
+          "op": "write",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 0.704,
+          "index": 3,
+          "op": "delete",
+          "passed": true,
+          "path": "Other/Note.md"
+        }
+      ]
+    }
+  },
+  {
+    "actualExit": 0,
+    "config": "examples/unique-cleanup.json",
+    "expectedExit": 0,
+    "report": {
+      "after": {
+        "bytes": 149,
+        "files": 3
+      },
+      "assertions": [
+        {
+          "elapsedMs": 1.03,
+          "index": 1,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 0.633,
+          "index": 2,
+          "op": "assert_missing",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 0.76,
+          "index": 3,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Other/Note.md"
+        }
+      ],
+      "before": {
+        "bytes": 216,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": true,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 13.019,
+        "elapsedMs": 13.027,
+        "peakPythonBytes": 23345,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "declarative-filesystem",
+      "name": "Unique Suite / deletion invariant (model)",
+      "passed": true,
+      "schemaVersion": 1,
+      "steps": [
+        {
+          "elapsedMs": 0.695,
+          "index": 1,
+          "op": "delete",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 1.326,
+          "index": 2,
+          "op": "write",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 1.267,
+          "index": 3,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 0.651,
+          "index": 4,
+          "op": "assert_missing",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 0.715,
+          "index": 5,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Other/Note.md"
+        }
+      ]
+    }
+  }
+]

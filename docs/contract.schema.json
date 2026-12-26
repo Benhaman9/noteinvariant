@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NoteInvariant scenario contract v1",
+  "type": "object",
+  "required": ["schemaVersion", "name", "expectedChanges"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1, "type": "integer"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295, "default": 1},
+    "generatedNotes": {"type": "integer", "minimum": 0, "maximum": 20000},
+    "fixtures": {"type": "array", "maxItems": 20000, "items": {"$ref": "#/$defs/fixture"}},
+    "steps": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/$defs/operation"}},
+    "assertions": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/$defs/assertion"}},
+    "expectedChanges": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "added": {"$ref": "#/$defs/paths"},
+        "modified": {"$ref": "#/$defs/paths"},
+        "deleted": {"$ref": "#/$defs/paths"}
+      }
+    },
+    "allowedRuntimeChanges": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": [".obsidian/workspace.json", ".obsidian/workspace-mobile.json"]}
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "maxFiles": {"type": "integer", "minimum": 1, "maximum": 20000, "default": 2000},
+        "maxBytes": {"type": "integer", "minimum": 1, "maximum": 134217728, "default": 33554432},
+        "maxStepMs": {"type": "integer", "minimum": 1, "maximum": 120000, "default": 3000},
+        "maxElapsedMs": {"type": "integer", "minimum": 1, "maximum": 300000, "default": 60000}
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string", "minLength": 1, "maxLength": 512,
+      "description": "Relative portable path. Additional NFC, UTF-8 byte length, reserved-name, casefold and symlink checks are performed by the CLI."
+    },
+    "paths": {"type": "array", "uniqueItems": true, "maxItems": 20000, "items": {"$ref": "#/$defs/path"}},
+    "fixture": {
+      "type": "object", "additionalProperties": false, "required": ["path","content"],
+      "properties": {"path": {"$ref": "#/$defs/path"}, "content": {"type":"string"}}
+    },
+    "operation": {
+      "oneOf": [
+        {"$ref": "#/$defs/assertion"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["op","path","content"],
+          "properties": {"op": {"enum":["create","write","append"]}, "path": {"$ref":"#/$defs/path"}, "content":{"type":"string"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required":["op","path","to"],
+          "properties":{"op":{"const":"rename"},"path":{"$ref":"#/$defs/path"},"to":{"$ref":"#/$defs/path"}}
+        },
+        {
+          "type":"object","additionalProperties":false,"required":["op","path"],
+          "properties":{"op":{"const":"delete"},"path":{"$ref":"#/$defs/path"}}
+        }
+      ]
+    },
+    "assertion": {
+      "oneOf":[
+        {
+          "type":"object","additionalProperties":false,"required":["op","path","content"],
+          "properties":{"op":{"const":"assert_text"},"path":{"$ref":"#/$defs/path"},"content":{"type":"string"}}
+        },
+        {
+          "type":"object","additionalProperties":false,"required":["op","path"],
+          "properties":{"op":{"enum":["assert_exists","assert_missing"]},"path":{"$ref":"#/$defs/path"}}
+        }
+      ]
+    }
+  }
+}

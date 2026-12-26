@@ -1,0 +1,42 @@
+test_cli_modes (test_core.CLITest.test_cli_modes) ... ok
+test_inspect (test_core.CLITest.test_inspect) ... ok
+test_case_collisions (test_core.ContractTest.test_case_collisions) ... ok
+test_duplicate_json (test_core.ContractTest.test_duplicate_json) ... ok
+test_fixture_budget (test_core.ContractTest.test_fixture_budget) ... ok
+test_generated_reproducibility (test_core.ContractTest.test_generated_reproducibility) ... ok
+test_invalid_json_object (test_core.ContractTest.test_invalid_json_object) ... ok
+test_json_nan_rejected (test_core.ContractTest.test_json_nan_rejected) ... ok
+test_unsafe_relative_paths (test_core.ContractTest.test_unsafe_relative_paths) ... ok
+test_valid_portable (test_core.ContractTest.test_valid_portable) ... ok
+test_baseline_after_boot (test_core.EngineTest.test_baseline_after_boot) ... ok
+test_binary_file_hash (test_core.EngineTest.test_binary_file_hash) ... ok
+test_binding_mismatch (test_core.EngineTest.test_binding_mismatch) ... ok
+test_budget_reject_before_mutation (test_core.EngineTest.test_budget_reject_before_mutation) ... ok
+test_byte_changes_same_size (test_core.EngineTest.test_byte_changes_same_size) ... ok
+test_cross_case_step (test_core.EngineTest.test_cross_case_step) ... ok
+test_crud (test_core.EngineTest.test_crud) ... ok
+test_demo (test_core.EngineTest.test_demo) ... ok
+test_exact_runtime_allowance (test_core.EngineTest.test_exact_runtime_allowance) ... ok
+test_exclusive_output (test_core.EngineTest.test_exclusive_output) ... ok
+test_external_actual_changes_and_assertions (test_core.EngineTest.test_external_actual_changes_and_assertions) ... ok
+test_failed_assertion (test_core.EngineTest.test_failed_assertion) ... ok
+test_fifo_refused (test_core.EngineTest.test_fifo_refused) ... ok
+test_file_budget (test_core.EngineTest.test_file_budget) ... ok
+test_file_count_after_external (test_core.EngineTest.test_file_count_after_external) ... ok
+test_hardlink_refused (test_core.EngineTest.test_hardlink_refused) ... ok
+test_manifest_validation (test_core.EngineTest.test_manifest_validation) ... ok
+test_missing_expected_change (test_core.EngineTest.test_missing_expected_change) ... ok
+test_no_overwrite (test_core.EngineTest.test_no_overwrite) ... ok
+test_read_bytes_limit_after_external (test_core.EngineTest.test_read_bytes_limit_after_external) ... ok
+test_rename_no_overwrite (test_core.EngineTest.test_rename_no_overwrite) ... ok
+test_replaced_directory (test_core.EngineTest.test_replaced_directory) ... ok
+test_snapshot_deterministic (test_core.EngineTest.test_snapshot_deterministic) ... ok
+test_symlink_refusal (test_core.EngineTest.test_symlink_refusal) ... ok
+test_unexpected_deletion (test_core.EngineTest.test_unexpected_deletion) ... ok
+test_workspace_existing_refused (test_core.EngineTest.test_workspace_existing_refused) ... ok
+test_positive_and_negative_controls (test_pilots.PilotContracts.test_positive_and_negative_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.007s
+
+OK

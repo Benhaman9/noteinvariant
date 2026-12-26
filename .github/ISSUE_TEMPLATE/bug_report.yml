@@ -1,0 +1,44 @@
+name: Regression or bug report
+description: Report a reproducible problem using synthetic data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never include private vault contents, keys or exploitable security details. See SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: NoteInvariant version and Python version
+      placeholder: 0.x / Python 3.x
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Evidence mode
+      options:
+        - Declarative scenario
+        - Static inspection
+        - External verification
+        - Actual Obsidian runner (separate)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system (and Obsidian version if actually run)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include the command and relevant JSON scenario. Remove all sensitive content.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result vs actual result
+    validations:
+      required: true

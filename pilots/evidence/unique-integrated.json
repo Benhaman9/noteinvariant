@@ -1,0 +1,191 @@
+{
+  "actualFunctionExecuted": true,
+  "actualObsidianExecuted": false,
+  "mode": "reviewed-source-fragments-with-mocked-api",
+  "modifiedByHandler": [
+    "Diario/2026-10/2026-10-16.md"
+  ],
+  "noteInvariant": {
+    "expectedCleanupExit": 0,
+    "expectedCleanupReport": {
+      "after": {
+        "bytes": 149,
+        "files": 3
+      },
+      "assertions": [
+        {
+          "elapsedMs": 1.535,
+          "index": 1,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 0.662,
+          "index": 2,
+          "op": "assert_missing",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 0.903,
+          "index": 3,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Other/Note.md"
+        }
+      ],
+      "before": {
+        "bytes": 216,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": true,
+        "unexpected": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 5.831,
+        "elapsedMs": 5.852,
+        "peakPythonBytes": 13983,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "external-unverified",
+      "name": "Unique Suite / deletion invariant (model)",
+      "passed": true,
+      "schemaVersion": 1,
+      "steps": []
+    },
+    "injectedRegressionExit": 1,
+    "injectedRegressionReport": {
+      "after": {
+        "bytes": 118,
+        "files": 2
+      },
+      "assertions": [
+        {
+          "elapsedMs": 1.104,
+          "index": 1,
+          "op": "assert_text",
+          "passed": true,
+          "path": "Diario/2026-10/2026-10-16.md"
+        },
+        {
+          "elapsedMs": 0.635,
+          "index": 2,
+          "op": "assert_missing",
+          "passed": true,
+          "path": "Folder/Note.md"
+        },
+        {
+          "elapsedMs": 0.645,
+          "error": "file content differs from expected UTF-8 text",
+          "index": 3,
+          "op": "assert_text",
+          "passed": false,
+          "path": "Other/Note.md"
+        }
+      ],
+      "before": {
+        "bytes": 216,
+        "files": 4
+      },
+      "changes": {
+        "actual": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md",
+            "Other/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "allowedRuntimeChanges": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "expected": {
+          "added": [],
+          "deleted": [
+            "Folder/Note.md"
+          ],
+          "modified": [
+            "Diario/2026-10/2026-10-16.md"
+          ]
+        },
+        "missing": {
+          "added": [],
+          "deleted": [],
+          "modified": []
+        },
+        "passed": false,
+        "unexpected": {
+          "added": [],
+          "deleted": [
+            "Other/Note.md"
+          ],
+          "modified": []
+        }
+      },
+      "limits": {
+        "maxBytes": 65536,
+        "maxElapsedMs": 10000,
+        "maxFiles": 32,
+        "maxStepMs": 5000
+      },
+      "metrics": {
+        "cpuMs": 4.92,
+        "elapsedMs": 4.922,
+        "peakPythonBytes": 14033,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      },
+      "mode": "external-unverified",
+      "name": "Unique Suite / deletion invariant (model)",
+      "passed": false,
+      "schemaVersion": 1,
+      "steps": []
+    }
+  },
+  "revision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+  "targetRemoved": true,
+  "unrelatedNotePreserved": true
+}

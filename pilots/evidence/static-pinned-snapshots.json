@@ -1,0 +1,158 @@
+{
+  "checksPassed": true,
+  "limitations": [
+    "No plugin code executed",
+    "minAppVersion is a manifest declaration, not a runtime compatibility verdict",
+    "Successful vendor hash checks are reproducibility checks, not a security certification"
+  ],
+  "mode": "static-pinned-snapshot",
+  "projects": [
+    {
+      "archiveSha256": "89b4329be95b376f4dcc4299ca56d364e72c4058183e05d16c8b6a1b46d7f149",
+      "manifests": [
+        {
+          "bundleBytes": 2078538,
+          "bundleSha256": "f542097e1e1ff18c3033c4631f0a6de68b902f54868662bed69fe73cb63baf2d",
+          "id": "pdf-digital-signature",
+          "isDesktopOnly": true,
+          "minAppVersion": "1.13.0",
+          "path": ".",
+          "version": "1.2.5"
+        }
+      ],
+      "packageVersionMatches": true,
+      "repository": "Benhaman9/obsidian-pdf-digital-signature",
+      "revision": "65811b0899a002428113bfa529e80740eb82987d",
+      "sourceUrl": "https://github.com/Benhaman9/obsidian-pdf-digital-signature/tree/65811b0899a002428113bfa529e80740eb82987d"
+    },
+    {
+      "archiveSha256": "22c7a9baef611cd359deca11e3098f92d91cf14f901200a8e237c613bb17dd39",
+      "manifests": [
+        {
+          "bundleBytes": 249564,
+          "bundleSha256": "d0602298ef654236900e79544e50aa0d5a209798adf92dfa4ec9c4091ad215cf",
+          "id": "unique-suite",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.11.5",
+          "path": ".",
+          "version": "0.2.13"
+        }
+      ],
+      "packageVersionMatches": true,
+      "releaseMatchesRoot": true,
+      "repository": "Benhaman9/unique-suite",
+      "revision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+      "sourceUrl": "https://github.com/Benhaman9/unique-suite/tree/ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd",
+      "uniqueCoreSha256": "b2c77bf852ffe155659859c74373dc5b6b23c973cbc00afc1d0402a0dc869835"
+    },
+    {
+      "archiveSha256": "12ec965865f3f1c1507be3cf5baa039f74e1a559782c6d3c38cdd279e59b328c",
+      "manifests": [
+        {
+          "bundleBytes": 2638202,
+          "bundleSha256": "75092033f912fac640c7829ba73fd02d7eda7061f42e47c451e77d8ecaac14e4",
+          "id": "dataview",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.8.7",
+          "path": "dist/dataview/",
+          "version": "0.5.68+security.2"
+        },
+        {
+          "bundleBytes": 888212,
+          "bundleSha256": "5faca2d2b439dc12067fbb1768b406d4597dc4389ad88aa643e8ea3c1564877e",
+          "id": "editing-toolbar",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.4.5",
+          "path": "dist/editing-toolbar/",
+          "version": "4.1.10+security.1"
+        },
+        {
+          "bundleBytes": 810537,
+          "bundleSha256": "1d1019e1883cec359b312a5dc780dcb57570ce608ca21e1f05192bcbeaa3eed5",
+          "id": "numerals",
+          "isDesktopOnly": false,
+          "minAppVersion": "0.16.0",
+          "path": "dist/numerals/",
+          "version": "1.10.2+security.2"
+        },
+        {
+          "bundleBytes": 5064831,
+          "bundleSha256": "1b9f747f4cd6a588a717718f56979872389b78772df36d952ada5f9a6c883b35",
+          "id": "obsidian-excalidraw-plugin",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.8.7",
+          "path": "dist/obsidian-excalidraw-plugin/",
+          "version": "2.29.0+security.1"
+        },
+        {
+          "bundleBytes": 221104,
+          "bundleSha256": "cb01616584b21beb097c4c30b71e1a110b2759a81f62defee4a735715d193867",
+          "id": "obsidian-functionplot",
+          "isDesktopOnly": false,
+          "minAppVersion": "0.12.2",
+          "path": "dist/obsidian-functionplot/",
+          "version": "1.2.1+security.2"
+        },
+        {
+          "bundleBytes": 1325961,
+          "bundleSha256": "70e491240f0717514a78dcdf3dedd2f47de394c9bfee9dfe7a33ef3a139f7d53",
+          "id": "obsidian-tasks-plugin",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.8.7",
+          "path": "dist/obsidian-tasks-plugin/",
+          "version": "8.5.0+security.1"
+        },
+        {
+          "bundleBytes": 272794,
+          "bundleSha256": "1d41159d56804fff2a65906a9aff07c430fb6049eba935bb7b0698a917092d4c",
+          "id": "table-editor-obsidian",
+          "isDesktopOnly": false,
+          "minAppVersion": "1.0.0",
+          "path": "dist/table-editor-obsidian/",
+          "version": "0.23.2+security.1"
+        }
+      ],
+      "repository": "Benhaman9/obsidian-security-patches",
+      "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60",
+      "sourceUrl": "https://github.com/Benhaman9/obsidian-security-patches/tree/94b96b213bcf8efbab5722aa5f12c57e40f79a60",
+      "vendorBundleChecks": [
+        {
+          "id": "dataview",
+          "matchesLock": true,
+          "sha256": "6bb1cf7010afad830e73575fca0e2bfbd3279c562e3d9d24f2d2f45161eb7d00"
+        },
+        {
+          "id": "editing-toolbar",
+          "matchesLock": true,
+          "sha256": "8a9a0337e40d4fb5bb7cb6440ad78faece24400fc67949eac37a6928753fb7aa"
+        },
+        {
+          "id": "numerals",
+          "matchesLock": true,
+          "sha256": "c152f5d95fe8c7e154a5024fb8b57c2ed91a4d199a2953a341013f1fae28f45f"
+        },
+        {
+          "id": "obsidian-excalidraw-plugin",
+          "matchesLock": true,
+          "sha256": "86027c9f881d70069f40d1fdf63d38868c606c8000169d730cc68c62a6978a77"
+        },
+        {
+          "id": "obsidian-functionplot",
+          "matchesLock": true,
+          "sha256": "258693d37d80cfc30be3bfc3f23cb4b60582dd50437d073ffbd33c6155c687c6"
+        },
+        {
+          "id": "obsidian-tasks-plugin",
+          "matchesLock": true,
+          "sha256": "7594ee5aff05a1e858a0e94b46b0928e2d34d7ddda88a913d6cbee5715f2496c"
+        },
+        {
+          "id": "table-editor-obsidian",
+          "matchesLock": true,
+          "sha256": "fbbbfb8c70f57d5c7fc8535c8b01c896389b54ebedab636cf6f6acf1554f471c"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

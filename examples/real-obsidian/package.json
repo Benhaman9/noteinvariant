@@ -1,0 +1,12 @@
+{
+  "name": "noteinvariant-real-obsidian-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "test:obsidian": "node run.mjs"
+  },
+  "devDependencies": { "obsidian-integration-testing": "19.1.0" }
+}

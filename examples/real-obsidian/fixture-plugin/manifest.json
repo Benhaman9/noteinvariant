@@ -1,0 +1,9 @@
+{
+  "id": "noteinvariant-fixture",
+  "name": "NoteInvariant test fixture",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.10",
+  "description": "Disposable synthetic vault migration fixture; not a production plugin.",
+  "author": "NoteInvariant contributors",
+  "isDesktopOnly": true
+}

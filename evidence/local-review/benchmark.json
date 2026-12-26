@@ -1,0 +1,49 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "scope": "Synthetic declarative filesystem runs, not Obsidian process benchmarks",
+  "samples": [
+    {
+      "notes": 100,
+      "passed": true,
+      "before": {
+        "files": 100,
+        "bytes": 9490
+      },
+      "metrics": {
+        "elapsedMs": 73.725,
+        "cpuMs": 73.73,
+        "peakPythonBytes": 121817,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      }
+    },
+    {
+      "notes": 1000,
+      "passed": true,
+      "before": {
+        "files": 1000,
+        "bytes": 95890
+      },
+      "metrics": {
+        "elapsedMs": 704.109,
+        "cpuMs": 703.46,
+        "peakPythonBytes": 1164615,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      }
+    },
+    {
+      "notes": 2000,
+      "passed": true,
+      "before": {
+        "files": 2000,
+        "bytes": 192890
+      },
+      "metrics": {
+        "elapsedMs": 1397.526,
+        "cpuMs": 1391.045,
+        "peakPythonBytes": 2754471,
+        "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+      }
+    }
+  ]
+}

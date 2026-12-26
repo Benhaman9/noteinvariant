@@ -1,0 +1,25 @@
+name: Feature or workflow proposal
+description: Describe an unmet testing need.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What testing problem are you trying to solve?
+      description: Focus on the workflow and missing evidence, not only an implementation idea.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal synthetic use case
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing tools tried and why they are insufficient
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: What would demonstrate this feature works?

@@ -1,0 +1,33 @@
+# Optional real-desktop Obsidian integration
+
+This is a **manual, opt-in example**, not a requirement for the core CLI. It complements the existing open-source [Obsidian Integration Testing](https://mnaoumov.dev/obsidian-integration-testing/) runner rather than implementing its own desktop launcher. The self-authored fixture plugin migrates two synthetic notes, creates an audit note, deletes a disposable old index and leaves a canary unchanged. No real user vault is accepted.
+
+The wrapper prepares a fresh disposable vault using NoteInvariant, validates the exact runtime version and vault path, checks startup changes before running plugin code, calls the fixture's method inside the running Obsidian renderer, disposes the app, then verifies the resulting filesystem and exact note contents against a separate post-startup snapshot. Only a small explicit set of generated Obsidian configuration files is accepted during startup, and the full startup diff remains recorded. During the action, the core contract permits only exact `workspace.json` and `workspace-mobile.json` runtime changes. A new unexpected metadata file or a deleted fixture fails closed.
+
+## Status and evidence boundaries
+
+The included offline adapter tests execute the fixture using a deliberately fake Obsidian API against the real NoteInvariant filesystem CLI. Reports have `evidenceMode: adapter-test`; they are **not** proof that Obsidian works. The optional real runner produces `evidenceMode: real-obsidian-runner` and validates `obsidianModule.apiVersion`; its nested NoteInvariant verification remains `external-unverified` because the core does not attest the external application. The requested installer version is passed to the runner but is not independently measured. No actual desktop matrix result is claimed until this workflow runs successfully. Timings are observed elapsed times, not controlled benchmark or memory measurements.
+
+## Run in a dedicated disposable CI worker
+
+- Node.js 22+; Python 3.10+; NoteInvariant installed from the checked-out source.
+- Linux desktop libraries and a real X display or Xvfb. Use a **fresh, dedicated runner with no credentials, no personal vaults, no mounted private data**, no secret tokens, and a restrictive external environment. An isolated app profile is not an OS security sandbox. Do not run arbitrary plugin code; the bundled fixture is the only plugin this example requests.
+- Review the exact package lock and dependency supply chain. Obsidian is proprietary; the runner downloads the public release separately; no Obsidian binary or source is distributed by NoteInvariant. Review applicable Obsidian terms before running.
+
+```sh
+# from the NoteInvariant repository root
+python3 -m pip install .
+cd examples/real-obsidian
+npm ci --ignore-scripts --no-audit --no-fund
+NOTEINVARIANT_TEST_CLI=1 npm test
+# on the disposable runner only; choose a fresh report filename
+CI=true NOTEINVARIANT_ENABLE_REAL_OBSIDIAN=1 xvfb-run -a npm run test:obsidian -- 1.8.10 1.8.10 report-1.8.10.json
+```
+
+The accompanying workflow is manual-only on the default branch, with exact public app and installer versions and commit-pinned GitHub actions. Electron sandbox disabling and installer/ASAR fallbacks are explicitly disallowed in the example. The example does not use beta releases, accounts, or attach to an existing app. A real runtime failure is not suppressed or relabeled as a pass.
+
+See the runner's [manual CDP connection guide](https://mnaoumov.dev/obsidian-integration-testing/guides/debugging/), [transport options](https://mnaoumov.dev/obsidian-integration-testing/guides/transports/), [version matrix](https://mnaoumov.dev/obsidian-integration-testing/guides/version-matrix/), [Obsidian public releases](https://github.com/obsidianmd/obsidian-releases/releases), and [developer guidelines](https://docs.obsidian.md/plugins/releasing/guidelines).
+
+## Español
+
+Ejemplo de integración **manual y optativo** con Obsidian de escritorio real. Usa un plugin propio diminuto y una bóveda sintética descartable. Verifica que Obsidian haya abierto la versión y ruta pedidas, compara los archivos antes y después del arranque, ejecuta una migración mediante la API del plugin y verifica el contrato una vez cerrada la aplicación. No acepta bóvedas personales ni plugins arbitrarios. El perfil independiente no equivale a un sandbox del sistema operativo; ejecutar solo en un runner dedicado, limpio, sin secretos ni archivos privados. Las pruebas locales del adaptador imitan la API y prueban la CLI de verdad; **no acreditan compatibilidad real con Obsidian**. La ejecución real es voluntaria y sus resultados deben comprobarse antes de afirmar que una versión es compatible.

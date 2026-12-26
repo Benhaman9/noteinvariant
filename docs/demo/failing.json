@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "name": "Unexpected collateral overwrite",
+  "seed": 19,
+  "generatedNotes": 4,
+  "fixtures": [
+    {
+      "path": "notes/legacy.md",
+      "content": "# Draft\nstatus: old\n"
+    },
+    {
+      "path": "notes/unrelated.md",
+      "content": "# Do not modify\n"
+    }
+  ],
+  "steps": [
+    {
+      "op": "rename",
+      "path": "notes/legacy.md",
+      "to": "notes/migrated.md"
+    },
+    {
+      "op": "write",
+      "path": "notes/migrated.md",
+      "content": "# Draft\nstatus: new\n"
+    },
+    {
+      "op": "create",
+      "path": "notes/index.md",
+      "content": "[[migrated]]\n"
+    },
+    {
+      "op": "write",
+      "path": "notes/unrelated.md",
+      "content": "# Accidentally overwritten\n"
+    }
+  ],
+  "assertions": [
+    {
+      "op": "assert_text",
+      "path": "notes/migrated.md",
+      "content": "# Draft\nstatus: new\n"
+    },
+    {
+      "op": "assert_missing",
+      "path": "notes/legacy.md"
+    },
+    {
+      "op": "assert_text",
+      "path": "notes/unrelated.md",
+      "content": "# Do not modify\n"
+    }
+  ],
+  "expectedChanges": {
+    "added": [
+      "notes/migrated.md",
+      "notes/index.md"
+    ],
+    "deleted": [
+      "notes/legacy.md"
+    ],
+    "modified": []
+  }
+}

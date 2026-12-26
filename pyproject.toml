@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noteinvariant"
+version = "0.1.0"
+description = "Runner-agnostic integrity contracts for synthetic Obsidian vaults"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name="Benhaman9"}]
+keywords = ["obsidian", "testing", "regression"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.scripts]
+noteinvariant = "noteinvariant.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["noteinvariant*"]

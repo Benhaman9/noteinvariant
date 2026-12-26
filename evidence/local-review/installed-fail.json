@@ -1,0 +1,122 @@
+{
+  "after": {
+    "bytes": 436,
+    "files": 7
+  },
+  "assertions": [
+    {
+      "elapsedMs": 0.7,
+      "index": 1,
+      "op": "assert_text",
+      "passed": true,
+      "path": "notes/migrated.md"
+    },
+    {
+      "elapsedMs": 0.638,
+      "index": 2,
+      "op": "assert_missing",
+      "passed": true,
+      "path": "notes/legacy.md"
+    },
+    {
+      "elapsedMs": 0.817,
+      "error": "file content differs from expected UTF-8 text",
+      "index": 3,
+      "op": "assert_text",
+      "passed": false,
+      "path": "notes/unrelated.md"
+    }
+  ],
+  "before": {
+    "bytes": 412,
+    "files": 6
+  },
+  "changes": {
+    "actual": {
+      "added": [
+        "notes/index.md",
+        "notes/migrated.md"
+      ],
+      "deleted": [
+        "notes/legacy.md"
+      ],
+      "modified": [
+        "notes/unrelated.md"
+      ]
+    },
+    "allowedRuntimeChanges": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    },
+    "expected": {
+      "added": [
+        "notes/index.md",
+        "notes/migrated.md"
+      ],
+      "deleted": [
+        "notes/legacy.md"
+      ],
+      "modified": []
+    },
+    "missing": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    },
+    "passed": false,
+    "unexpected": {
+      "added": [],
+      "deleted": [],
+      "modified": [
+        "notes/unrelated.md"
+      ]
+    }
+  },
+  "limits": {
+    "maxBytes": 33554432,
+    "maxElapsedMs": 60000,
+    "maxFiles": 2000,
+    "maxStepMs": 3000
+  },
+  "metrics": {
+    "cpuMs": 14.916,
+    "elapsedMs": 14.915,
+    "peakPythonBytes": 24987,
+    "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+  },
+  "mode": "declarative-filesystem",
+  "name": "Unexpected collateral overwrite",
+  "passed": false,
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "elapsedMs": 2.225,
+      "index": 1,
+      "op": "rename",
+      "passed": true,
+      "path": "notes/legacy.md"
+    },
+    {
+      "elapsedMs": 0.971,
+      "index": 2,
+      "op": "write",
+      "passed": true,
+      "path": "notes/migrated.md"
+    },
+    {
+      "elapsedMs": 1.555,
+      "index": 3,
+      "op": "create",
+      "passed": true,
+      "path": "notes/index.md"
+    },
+    {
+      "elapsedMs": 0.831,
+      "index": 4,
+      "op": "write",
+      "passed": true,
+      "path": "notes/unrelated.md"
+    }
+  ]
+}

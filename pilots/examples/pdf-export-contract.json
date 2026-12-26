@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "name": "PDF Digital Signature / export side-effect model",
+  "seed": 20261226,
+  "fixtures": [
+    {
+      "path": "Notes/Expedition.md",
+      "content": "# Expedition\nSynthetic source: preserve these exact UTF-8 notes.\n"
+    },
+    {
+      "path": "Exports/previous.pdf",
+      "content": "Synthetic output sentinel; not a PDF.\n"
+    },
+    {
+      "path": "Unrelated.md",
+      "content": "Unrelated note should remain byte-identical.\n"
+    }
+  ],
+  "steps": [
+    {
+      "op": "create",
+      "path": "Exports/expedition.pdf",
+      "content": "Synthetic exported output marker (not a PDF or signature).\n"
+    },
+    {
+      "op": "assert_text",
+      "path": "Notes/Expedition.md",
+      "content": "# Expedition\nSynthetic source: preserve these exact UTF-8 notes.\n"
+    },
+    {
+      "op": "assert_text",
+      "path": "Exports/previous.pdf",
+      "content": "Synthetic output sentinel; not a PDF.\n"
+    }
+  ],
+  "expectedChanges": {
+    "added": [
+      "Exports/expedition.pdf"
+    ],
+    "modified": [],
+    "deleted": []
+  },
+  "limits": {
+    "maxFiles": 32,
+    "maxBytes": 65536,
+    "maxStepMs": 5000,
+    "maxElapsedMs": 10000
+  },
+  "assertions": [
+    {
+      "op": "assert_text",
+      "path": "Notes/Expedition.md",
+      "content": "# Expedition\nSynthetic source: preserve these exact UTF-8 notes.\n"
+    },
+    {
+      "op": "assert_text",
+      "path": "Exports/previous.pdf",
+      "content": "Synthetic output sentinel; not a PDF.\n"
+    }
+  ]
+}

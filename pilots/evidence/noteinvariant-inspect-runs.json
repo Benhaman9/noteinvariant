@@ -1,0 +1,385 @@
+[
+  {
+    "exit": 0,
+    "path": ".",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "pdf-digital-signature",
+        "isDesktopOnly": true,
+        "minAppVersion": "1.13.0",
+        "name": "PDF Digital Signature",
+        "version": "1.2.5"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": 23,
+      "warnings": []
+    },
+    "repository": "Benhaman9/obsidian-pdf-digital-signature",
+    "revision": "65811b0899a002428113bfa529e80740eb82987d"
+  },
+  {
+    "exit": 0,
+    "path": ".",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "unique-suite",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.11.5",
+        "name": "Unique Suite",
+        "version": "0.2.13"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": 20,
+      "warnings": []
+    },
+    "repository": "Benhaman9/unique-suite",
+    "revision": "ca4bf9f163d0f82cc8c7901442a8dbd2667b11fd"
+  },
+  {
+    "exit": 0,
+    "path": "dist/dataview/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "dataview",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.8.7",
+        "name": "Dataview",
+        "version": "0.5.68+security.2"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/editing-toolbar/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "editing-toolbar",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.4.5",
+        "name": "Editing Toolbar",
+        "version": "4.1.10+security.1"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/numerals/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "numerals",
+        "isDesktopOnly": false,
+        "minAppVersion": "0.16.0",
+        "name": "Numerals",
+        "version": "1.10.2+security.2"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/obsidian-excalidraw-plugin/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "obsidian-excalidraw-plugin",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.8.7",
+        "name": "Excalidraw",
+        "version": "2.29.0+security.1"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/obsidian-functionplot/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "obsidian-functionplot",
+        "isDesktopOnly": false,
+        "minAppVersion": "0.12.2",
+        "name": "Obsidian Functionplot",
+        "version": "1.2.1+security.2"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/obsidian-tasks-plugin/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "below-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "obsidian-tasks-plugin",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.8.7",
+        "name": "Tasks",
+        "version": "8.5.0+security.1"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  },
+  {
+    "exit": 0,
+    "path": "dist/table-editor-obsidian/",
+    "report": {
+      "compatibility": [
+        {
+          "appVersion": "1.0.0",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.8.7",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.11.5",
+          "status": "meets-declared-minimum"
+        },
+        {
+          "appVersion": "1.13.0",
+          "status": "meets-declared-minimum"
+        }
+      ],
+      "errors": [],
+      "mainJsPresent": true,
+      "mode": "static-plugin-metadata",
+      "passed": true,
+      "plugin": {
+        "id": "table-editor-obsidian",
+        "isDesktopOnly": false,
+        "minAppVersion": "1.0.0",
+        "name": "Advanced Tables",
+        "version": "0.23.2+security.1"
+      },
+      "schemaVersion": 1,
+      "scope": "Declared metadata only. Neither runtime compatibility nor plugin safety was tested.",
+      "versionMappings": null,
+      "warnings": [
+        "plugin version has SemVer prerelease/build labels; verify your distribution policy"
+      ]
+    },
+    "repository": "Benhaman9/obsidian-security-patches",
+    "revision": "94b96b213bcf8efbab5722aa5f12c57e40f79a60"
+  }
+]

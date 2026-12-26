@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "name": "Unique Suite / injected unintended same-name deletion",
+  "seed": 20261226,
+  "fixtures": [
+    {
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal [[Folder/Note|reference]] text\n- [[Other/Note]]\n- [[Note]]\n- [[Folder/Note]]\n"
+    },
+    {
+      "path": "Folder/Note.md",
+      "content": "# Delete only this note\n"
+    },
+    {
+      "path": "Other/Note.md",
+      "content": "# Same basename, distinct note\n"
+    },
+    {
+      "path": "Private-marker.md",
+      "content": "Synthetic unrelated canary, not personal material.\n"
+    }
+  ],
+  "steps": [
+    {
+      "op": "delete",
+      "path": "Folder/Note.md"
+    },
+    {
+      "op": "write",
+      "path": "Diario/2026-10/2026-10-16.md",
+      "content": "# Synthetic study diary\nPersonal  text\n- [[Other/Note]]\n- [[Note]]\n"
+    },
+    {
+      "op": "delete",
+      "path": "Other/Note.md"
+    }
+  ],
+  "expectedChanges": {
+    "added": [],
+    "modified": [
+      "Diario/2026-10/2026-10-16.md"
+    ],
+    "deleted": [
+      "Folder/Note.md"
+    ]
+  },
+  "limits": {
+    "maxFiles": 32,
+    "maxBytes": 65536,
+    "maxStepMs": 5000,
+    "maxElapsedMs": 10000
+  }
+}

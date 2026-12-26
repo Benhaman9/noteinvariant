@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "name": "Security patches / injected settings overwrite",
+  "seed": 20261226,
+  "fixtures": [
+    {
+      "path": ".obsidian/plugins/demo-plugin/main.js",
+      "content": "// synthetic baseline plugin file (not executable test input)\n"
+    },
+    {
+      "path": ".obsidian/plugins/demo-plugin/manifest.json",
+      "content": "{\"id\":\"demo-plugin\",\"version\":\"1.0.0\",\"minAppVersion\":\"1.8.7\",\"name\":\"Synthetic example\",\"description\":\"Test fixture\",\"author\":\"Example\",\"isDesktopOnly\":false}\n"
+    },
+    {
+      "path": ".obsidian/plugins/demo-plugin/data.json",
+      "content": "{\"display\":\"compact\",\"enabled\":true}\n"
+    },
+    {
+      "path": "Journal/Entry.md",
+      "content": "# Journal\nSynthetic note: preserve across deployment.\n"
+    }
+  ],
+  "steps": [
+    {
+      "op": "write",
+      "path": ".obsidian/plugins/demo-plugin/main.js",
+      "content": "// synthetic updated distribution (not executable test input)\n"
+    },
+    {
+      "op": "write",
+      "path": ".obsidian/plugins/demo-plugin/manifest.json",
+      "content": "{\"id\":\"demo-plugin\",\"version\":\"1.0.1+security.1\",\"minAppVersion\":\"1.8.7\",\"name\":\"Synthetic example\",\"description\":\"Test fixture\",\"author\":\"Example\",\"isDesktopOnly\":false}\n"
+    },
+    {
+      "op": "write",
+      "path": ".obsidian/plugins/demo-plugin/data.json",
+      "content": "{}\n"
+    }
+  ],
+  "expectedChanges": {
+    "added": [],
+    "modified": [
+      ".obsidian/plugins/demo-plugin/main.js",
+      ".obsidian/plugins/demo-plugin/manifest.json"
+    ],
+    "deleted": []
+  },
+  "limits": {
+    "maxFiles": 32,
+    "maxBytes": 65536,
+    "maxStepMs": 5000,
+    "maxElapsedMs": 10000
+  }
+}

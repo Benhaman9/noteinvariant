@@ -1,0 +1,110 @@
+{
+  "after": {
+    "bytes": 425,
+    "files": 7
+  },
+  "assertions": [
+    {
+      "elapsedMs": 0.799,
+      "index": 1,
+      "op": "assert_text",
+      "passed": true,
+      "path": "notes/migrated.md"
+    },
+    {
+      "elapsedMs": 2.802,
+      "index": 2,
+      "op": "assert_missing",
+      "passed": true,
+      "path": "notes/legacy.md"
+    },
+    {
+      "elapsedMs": 0.799,
+      "index": 3,
+      "op": "assert_text",
+      "passed": true,
+      "path": "notes/unrelated.md"
+    }
+  ],
+  "before": {
+    "bytes": 412,
+    "files": 6
+  },
+  "changes": {
+    "actual": {
+      "added": [
+        "notes/index.md",
+        "notes/migrated.md"
+      ],
+      "deleted": [
+        "notes/legacy.md"
+      ],
+      "modified": []
+    },
+    "allowedRuntimeChanges": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    },
+    "expected": {
+      "added": [
+        "notes/index.md",
+        "notes/migrated.md"
+      ],
+      "deleted": [
+        "notes/legacy.md"
+      ],
+      "modified": []
+    },
+    "missing": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    },
+    "passed": true,
+    "unexpected": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    }
+  },
+  "limits": {
+    "maxBytes": 33554432,
+    "maxElapsedMs": 60000,
+    "maxFiles": 2000,
+    "maxStepMs": 3000
+  },
+  "metrics": {
+    "cpuMs": 18.011,
+    "elapsedMs": 18.012,
+    "peakPythonBytes": 24945,
+    "scope": "NoteInvariant Python process; not Obsidian/plugin process"
+  },
+  "mode": "declarative-filesystem",
+  "name": "Schema migration demo",
+  "passed": true,
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "elapsedMs": 2.158,
+      "index": 1,
+      "op": "rename",
+      "passed": true,
+      "path": "notes/legacy.md"
+    },
+    {
+      "elapsedMs": 0.953,
+      "index": 2,
+      "op": "write",
+      "passed": true,
+      "path": "notes/migrated.md"
+    },
+    {
+      "elapsedMs": 1.7,
+      "index": 3,
+      "op": "create",
+      "passed": true,
+      "path": "notes/index.md"
+    }
+  ]
+}
